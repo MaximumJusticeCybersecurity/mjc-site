@@ -35,7 +35,7 @@ jobs:
           grep -Fq 'CyberShield and AI Decision Assurance' site/index.html
           grep -Fq 'vCISO and executive security leadership' site/index.html
           grep -Fq 'AI governance, vendor risk, GRC, and compliance' site/index.html
-          grep -Fq 'dr-max-justice-capitol.png' site/index.html
+          grep -Fq 'dr-max-justice-capitol-clean.png' site/index.html
           grep -Fq 'nav-toggle' site/index.html
           grep -Fq 'aria-expanded="false"' site/index.html
           grep -Fq 'prefers-reduced-motion' site/home-modern.css
@@ -128,7 +128,7 @@ jobs:
           grep -Fq 'Intelligence you can trust.' artifacts/mjc-site-dom.html
           grep -Fq 'Decisions you can defend.' artifacts/mjc-site-dom.html
           grep -Fq 'Challenge One AI Recommendation' artifacts/mjc-site-dom.html
-          grep -Fq 'Choose the path that matches the work.' artifacts/mjc-site-dom.html
+          grep -Fq 'What matters most to your mission right now?' artifacts/mjc-site-dom.html
 
       - name: Upload review evidence
         if: always()
