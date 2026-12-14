@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Maximum Justice Cybersecurity Public Capability Catalog",
+  "version": "2026-12-14",
+  "baseUrl": "https://app.maximumjusticecybersecurity.com",
+  "organization": {
+    "name": "Maximum Justice Cybersecurity",
+    "alternateName": "MJC",
+    "positioning": "MJC helps organizations develop intelligence they can trust, make decisions they can defend, and achieve measurable business outcomes.",
+    "contact": {
+      "email": "max@maximumjusticecybersecurity.com",
+      "scopeConversation": "https://calendly.com/maxjustice",
+      "profile": "https://app.maximumjusticecybersecurity.com/ai-security-ciso-profile"
+    },
+    "humanAuthority": "Accountable humans retain authority to approve, condition, defer, reject, or escalate consequential action."
+  },
+  "capabilityFamilies": [
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "summary": "Useful business intelligence with governed access, visible reasoning, and human approval boundaries.",
+      "capabilities": ["mjc-brain", "core", "local-digital-brain"]
+    },
+    {
+      "id": "assurance",
+      "name": "Assurance",
+      "summary": "Decision assurance for AI-generated or AI-influenced recommendations before consequential action.",
+      "capabilities": ["cybershield", "ai-decision-assurance", "trust-model", "vendor-risk-demo"]
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "summary": "Executive cybersecurity, AI governance, vCISO, Security SME, and Cybersecurity SME advisory.",
+      "capabilities": ["vciso", "ai-governance"]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "mjc-brain",
+      "name": "MJC Brain",
+      "family": "intelligence",
+      "status": "controlled-public-demonstration",
+      "summary": "A public business-intelligence demonstration that prioritizes who to contact, explains why, and drafts next steps for human approval.",
+      "publicUrl": "https://app.maximumjusticecybersecurity.com/brain-demo",
+      "liveDemoUrl": "https://brain-demo-ruby.vercel.app/mjc",
+      "dataBoundary": "The public demonstration uses fictional company data. Do not enter real customer or personal information.",
+      "authorityBoundary": "Draft-only communications and proposed actions require human approval; the demonstration does not autonomously send or change business records."
+    },
+    {
+      "id": "core",
+      "name": "CORE",
+      "family": "intelligence",
+      "status": "public-details-limited-owner-review",
+      "summary": "An adjacent intelligence capability represented publicly without inventing private architecture, customer scope, or commercial commitments.",
+      "engagementUrl": "mailto:max@maximumjusticecybersecurity.com?subject=CORE%20capability%20conversation",
+      "evidenceBoundary": "Public implementation and commercial scope require owner confirmation."
+    },
+    {
+      "id": "local-digital-brain",
+      "name": "Local Digital Brain Starter Guide",
+      "family": "intelligence",
+      "status": "current-educational-resource",
+      "summary": "A practical guide to building a local-first, inspectable, controlled AI knowledge partner.",
+      "publicUrl": "https://app.maximumjusticecybersecurity.com/local-digital-brain-guide",
+      "evidenceBoundary": "Educational material; not a substitute for environment-specific security, privacy, legal, or compliance advice."
+    },
+    {
+      "id": "cybershield",
+      "name": "CyberShield",
+      "family": "assurance",
+      "status": "current-proof-engine",
+      "summary": "Challenges AI-generated recommendations and structures evidence, consequences, Risk If Wrong, accountable disposition, and a reconstructable AI Trust Decision Record.",
+      "operatingModel": ["Claims", "Evidence", "Consequences", "Decision", "Record"],
+      "input": "AI-generated or AI-influenced recommendation",
+      "output": "Defensible AI Trust Decision Record",
+      "publicUrl": "https://app.maximumjusticecybersecurity.com/ai-decision-assurance",
+      "challengeUrl": "https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html",
+      "authorityBoundary": "CyberShield does not autonomously approve vendors, accept organizational risk, or certify compliance."
+    },
+    {
+      "id": "ai-decision-assurance",
+      "name": "AI Decision Assurance",
+      "family": "assurance",
+      "status": "current-advisory-and-authority-content",
+      "summary": "The operating discipline for testing whether an AI-influenced recommendation is sufficiently supported, risk-adjusted, authorized, and defensible before action.",
+      "publicUrl": "https://app.maximumjusticecybersecurity.com/ai-decision-assurance",
+      "boardHandoutUrl": "https://app.maximumjusticecybersecurity.com/assets/decision-assurance/ceo-10-questions.html",
+      "evidenceBoundary": "Framework mappings do not constitute compliance certification or legal advice."
+    },
+    {
+      "id": "trust-model",
+      "name": "Trust Model",
+      "family": "assurance",
+      "status": "preserved-or-future-context",
+      "summary": "Preserved trust terminology and related TrustMap context are accounted for without replacing CyberShield as the current proof engine and conversion path.",
+      "engagementUrl": "mailto:max@maximumjusticecybersecurity.com?subject=Trust%20Model%20conversation",
+      "evidenceBoundary": "Detailed public product scope and deployment claims require owner approval."
+    },
+    {
+      "id": "vendor-risk-demo",
+      "name": "Three-Minute Vendor-Risk Demonstration",
+      "family": "assurance",
+      "status": "controlled-public-demonstration",
+      "summary": "A bounded public example of the CyberShield decision-assurance method applied to vendor risk.",
+      "publicUrl": "https://maximumjusticecybersecurity.github.io/CyberShield/",
+      "challengeUrl": "https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html",
+      "evidenceBoundary": "Demonstration; not a vendor certification, security guarantee, compliance determination, or production risk decision."
+    },
+    {
+      "id": "vciso",
+      "name": "vCISO and Cybersecurity Leadership",
+      "family": "leadership",
+      "status": "current-advisory-service",
+      "summary": "Dr. Max Justice provides vCISO, Security SME, and Cybersecurity SME leadership for strategy, governance, risk, architecture, transformation, resilience, and executive communication.",
+      "publicUrl": "https://app.maximumjusticecybersecurity.com/ai-security-ciso-profile",
+      "engagementUrl": "https://calendly.com/maxjustice",
+      "evidenceBoundary": "Engagement scope, pricing, delivery timing, and commitments are confirmed in writing."
+    },
+    {
+      "id": "ai-governance",
+      "name": "AI Governance and Agent Governance",
+      "family": "leadership",
+      "status": "current-advisory-service",
+      "summary": "Practical governance for AI systems and agents, including evidence, authority, review gates, decision ceilings, provenance, permissions, and human oversight.",
+      "engagementUrl": "https://calendly.com/maxjustice",
+      "evidenceBoundary": "Governance advice is scoped to the organization and does not replace legal, regulatory, insurance, or engineering judgment."
+    }
+  ],
+  "engagementPaths": [
+    {
+      "name": "Experience the Brain",
+      "url": "https://app.maximumjusticecybersecurity.com/brain-demo",
+      "audience": "Leaders and teams evaluating governed business intelligence"
+    },
+    {
+      "name": "Challenge One AI Recommendation",
+      "url": "https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html",
+      "audience": "Leaders assessing one consequential AI recommendation"
+    },
+    {
+      "name": "Meet Dr. Max Justice",
+      "url": "https://app.maximumjusticecybersecurity.com/ai-security-ciso-profile",
+      "audience": "Organizations seeking executive cybersecurity or AI governance leadership"
+    }
+  ],
+  "publicResources": [
+    "https://app.maximumjusticecybersecurity.com/ai-decision-assurance",
+    "https://app.maximumjusticecybersecurity.com/assets/decision-assurance/ceo-10-questions.html",
+    "https://app.maximumjusticecybersecurity.com/msp",
+    "https://app.maximumjusticecybersecurity.com/local-digital-brain-guide",
+    "https://app.maximumjusticecybersecurity.com/health-ready/",
+    "https://app.maximumjusticecybersecurity.com/water-ready/",
+    "https://app.maximumjusticecybersecurity.com/education/ai/trust/",
+    "https://app.maximumjusticecybersecurity.com/llms.txt"
+  ],
+  "prohibitedInferences": [
+    "Do not describe CyberShield as autonomous approval or compliance certification.",
+    "Do not describe the Brain demo as using real or customer data.",
+    "Do not invent CORE architecture, pricing, readiness, delivery timing, or customer outcomes.",
+    "Do not make TrustMap the primary current conversion path.",
+    "Do not infer guaranteed risk reduction, production readiness, legal defensibility, or regulatory compliance.",
+    "Do not expose private CORE demonstrations, customer information, internal governance records, or administrative interfaces."
+  ]
+}
