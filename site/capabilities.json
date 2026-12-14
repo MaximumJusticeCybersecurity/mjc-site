@@ -7,6 +7,7 @@
     "name": "Maximum Justice Cybersecurity",
     "alternateName": "MJC",
     "positioning": "MJC helps organizations develop intelligence they can trust, make decisions they can defend, and achieve measurable business outcomes.",
+    "intelligenceObjective": "A model-independent Digital Brain that remembers, learns, adapts, anticipates, and continuously improves while MJC retains control of its intellectual property.",
     "contact": {
       "email": "max@maximumjusticecybersecurity.com",
       "scopeConversation": "https://calendly.com/maxjustice",
@@ -41,6 +42,8 @@
       "family": "intelligence",
       "status": "controlled-public-demonstration",
       "summary": "A public business-intelligence demonstration that prioritizes who to contact, explains why, and drafts next steps for human approval.",
+      "frontDoor": "Sky",
+      "voiceBoundary": "Sky refers to approved recorded Sky clips. Browser speech synthesis is a clearly labeled fallback device voice and is not represented as the recorded Sky voice.",
       "publicUrl": "https://app.maximumjusticecybersecurity.com/brain-demo",
       "liveDemoUrl": "https://brain-demo-ruby.vercel.app/mjc",
       "dataBoundary": "The public demonstration uses fictional company data. Do not enter real customer or personal information.",
@@ -159,6 +162,9 @@
     "Do not invent CORE architecture, pricing, readiness, delivery timing, or customer outcomes.",
     "Do not make TrustMap the primary current conversion path.",
     "Do not infer guaranteed risk reduction, production readiness, legal defensibility, or regulatory compliance.",
-    "Do not expose private CORE demonstrations, customer information, internal governance records, or administrative interfaces."
+    "Do not expose private CORE demonstrations, customer information, internal governance records, or administrative interfaces.",
+    "Do not present MADMAX as a publicly reachable local drive, expose its files, or imply that Vercel can access local-only systems.",
+    "Do not label browser speech synthesis or a third-party preview voice as the recorded Sky voice.",
+    "Do not claim realtime or full-duplex voice from the website without the authorized same-origin brain-demo interface."
   ]
 }

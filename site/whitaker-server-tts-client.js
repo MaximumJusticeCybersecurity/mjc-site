@@ -18,6 +18,10 @@
   let serverAvailable = null;
   let statusCheckedAt = 0;
 
+  function hasServerRoute() {
+    return serverAvailable === true && Date.now() - statusCheckedAt < 60000;
+  }
+
   function stopActiveAudio() {
     if (!activeAudio) return;
     try {
@@ -71,9 +75,6 @@
   }
 
   async function playServerAudio(text, utterance) {
-    const available = await checkStatus();
-    if (!available) throw new Error('server tts unavailable');
-
     const blob = await requestServerAudio(text);
     const url = URL.createObjectURL(blob);
     stopActiveAudio();
@@ -101,10 +102,16 @@
     const text = String(utterance?.text || '').trim();
     if (!text) return originalSpeak(utterance);
 
-    playServerAudio(text, utterance).catch(() => {
-      serverAvailable = false;
-      if (config.fallbackToBrowser) originalSpeak(utterance);
-    });
+    if (hasServerRoute()) {
+      playServerAudio(text, utterance).catch(() => {
+        serverAvailable = false;
+        if (config.fallbackToBrowser) originalSpeak(utterance);
+      });
+      return;
+    }
+
+    originalSpeak(utterance);
+    checkStatus();
   };
 
   window.speechSynthesis.cancel = function patchedCancel() {
@@ -120,4 +127,6 @@
     },
     stop: stopActiveAudio
   };
+
+  checkStatus();
 })();

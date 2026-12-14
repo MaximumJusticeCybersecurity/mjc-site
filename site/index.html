@@ -121,13 +121,23 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
       <div class="hero-copy">
         <p class="document-label">MJC / Intelligence + Assurance + Leadership</p>
         <h1 id="hero-title">Intelligence you can trust.<br><span>Decisions you can defend.</span></h1>
-        <p class="hero-intro">Maximum Justice Cybersecurity connects useful AI, inspectable evidence, and accountable human judgment—so organizations can move from promising output to defensible action.</p>
+        <p class="hero-intro">You have a mission, a decision, and pressure to move. MJC connects useful AI, inspectable evidence, and accountable human judgment so you can move from promising output to your strongest defensible action.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html" data-event="hero_challenge">
+          <button class="button button-primary" type="button" data-sky-open data-event="hero_sky_open">
+            Ask Sky where to start <span aria-hidden="true">↘</span>
+          </button>
+          <a class="text-link" href="https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html" data-event="hero_challenge">
             Challenge One AI Recommendation <span aria-hidden="true">↗</span>
           </a>
-          <a class="text-link" href="/brain-demo" data-event="hero_brain_demo">Experience the Brain <span aria-hidden="true">→</span></a>
         </div>
+        <form class="mission-brief" data-sky-brief>
+          <label for="mission-need">What are you trying to protect, improve, or decide?</label>
+          <div>
+            <input id="mission-need" name="need" type="text" maxlength="240" placeholder="Tell Sky what matters most to you">
+            <button type="submit">Ask Sky <span aria-hidden="true">↘</span></button>
+          </div>
+          <small>One sentence is enough. Please keep credentials and private data out.</small>
+        </form>
         <p class="human-authority-note"><strong>Human authority stays human.</strong> The evidence can inform, challenge, and constrain a decision. It does not autonomously approve it.</p>
       </div>
 
@@ -141,26 +151,26 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
           <strong>Approve vendor as low risk</strong>
         </div>
         <ol class="case-sequence">
-          <li>
+          <li><a href="/ai-decision-assurance">
             <span class="case-index">01</span>
             <span><small>Claim</small><strong>Low vendor risk is supported</strong></span>
             <span class="case-state">Review</span>
-          </li>
-          <li>
+          </a></li>
+          <li><a href="/ai-decision-assurance">
             <span class="case-index">02</span>
             <span><small>Evidence</small><strong>Two material gaps remain</strong></span>
             <span class="case-state case-state-gap">Gap</span>
-          </li>
-          <li>
+          </a></li>
+          <li><a href="/ai-decision-assurance">
             <span class="case-index">03</span>
             <span><small>Risk If Wrong</small><strong>Data exposure + compliance impact</strong></span>
             <span class="case-state case-state-high">High</span>
-          </li>
-          <li>
+          </a></li>
+          <li><a href="/ai-decision-assurance">
             <span class="case-index">04</span>
             <span><small>Defensible action</small><strong>Condition approval on scoped evidence</strong></span>
             <span class="case-state">Hold</span>
-          </li>
+          </a></li>
         </ol>
         <div class="dossier-foot">
           <div>
@@ -174,8 +184,8 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
 
     <section class="pathway-switcher" aria-labelledby="pathway-title">
       <div class="section-rule">
-        <h2 id="pathway-title">Choose the path that matches the work.</h2>
-        <p>Three capabilities. One operating model.</p>
+        <h2 id="pathway-title">What matters most to your mission right now?</h2>
+        <p>Choose the path. Sky can help you find the next step.</p>
       </div>
       <div class="pathway-tabs" role="tablist" aria-label="MJC capability pathways">
         <button id="tab-intelligence" class="pathway-tab is-active" role="tab" aria-selected="true" aria-controls="panel-intelligence" data-pathway="intelligence">
@@ -233,15 +243,16 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
     <section id="intelligence" class="brain-section" aria-labelledby="brain-title">
       <div class="section-copy">
         <p class="document-label">01 / Intelligence</p>
-        <h2 id="brain-title">A Brain that shows its work.</h2>
-        <p class="section-lede">MJC Brain demonstrates how a governed intelligence layer can prioritize who needs attention, explain why, and draft the next step without sending or changing anything on its own.</p>
+        <h2 id="brain-title">A Brain that helps you see what matters next.</h2>
+        <p class="section-lede">MJC Brain demonstrates how a governed intelligence layer can prioritize what deserves your attention, explain why, and draft your next step without sending or changing anything on its own.</p>
         <ul class="proof-list">
           <li><strong>Priority</strong><span>Who matters now, and what signal changed.</span></li>
           <li><strong>Reasoning</strong><span>Why the action is proposed, with uncertainty visible.</span></li>
           <li><strong>Authority</strong><span>A human approves every draft, message, or change.</span></li>
         </ul>
         <div class="inline-actions">
-          <a class="button button-light" href="/brain-demo" data-event="brain_section_page">Open the Brain demo <span aria-hidden="true">↗</span></a>
+          <button class="button button-light" type="button" data-sky-open data-event="brain_section_sky">Ask Sky about the Brain <span aria-hidden="true">↗</span></button>
+          <a class="text-link text-link-light" href="/brain-demo" data-event="brain_section_page">Open the full demo <span aria-hidden="true">→</span></a>
           <a class="text-link text-link-light" href="/local-digital-brain">Build a local Digital Brain <span aria-hidden="true">→</span></a>
         </div>
         <div id="local-digital-brain" class="guide-strip">
@@ -263,15 +274,15 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
     <section id="assurance" class="assurance-section" aria-labelledby="assurance-title">
       <div class="section-heading">
         <p class="document-label">02 / CyberShield and AI Decision Assurance</p>
-        <h2 id="assurance-title">Confidence is not evidence.</h2>
-        <p class="section-lede">CyberShield makes the gap between an AI recommendation and an organizational decision visible, testable, and reconstructable.</p>
+        <h2 id="assurance-title">Before you act, make the recommendation earn your confidence.</h2>
+        <p class="section-lede">You bring the consequential AI recommendation. CyberShield makes its claims, evidence, gaps, Risk If Wrong, and accountable next action visible and reconstructable.</p>
       </div>
       <ol class="assurance-loop" aria-label="CyberShield decision assurance operating model">
-        <li><span>Claims</span><strong>What the AI is asking you to believe</strong></li>
-        <li><span>Evidence</span><strong>What supports, contradicts, or is missing</strong></li>
-        <li><span>Consequences</span><strong>Risk If Wrong and the decision ceiling</strong></li>
-        <li><span>Decision</span><strong>Proceed, condition, defer, reject, or escalate</strong></li>
-        <li><span>Record</span><strong>Preserve authority, rationale, and uncertainty</strong></li>
+        <li><a href="/ai-decision-assurance"><span>Claims</span><strong>What the AI is asking you to believe</strong></a></li>
+        <li><a href="/ai-decision-assurance"><span>Evidence</span><strong>What supports, contradicts, or is missing</strong></a></li>
+        <li><a href="/ai-decision-assurance"><span>Consequences</span><strong>Risk If Wrong and the decision ceiling</strong></a></li>
+        <li><a href="/ai-decision-assurance"><span>Decision</span><strong>Proceed, condition, defer, reject, or escalate</strong></a></li>
+        <li><a href="/ai-decision-assurance"><span>Record</span><strong>Preserve authority, rationale, and uncertainty</strong></a></li>
       </ol>
       <div class="assurance-footer">
         <p><strong>Result:</strong> a defensible AI Trust Decision Record—not a generic trust score and not autonomous approval.</p>
@@ -311,14 +322,17 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
     </section>
 
     <section id="leadership" class="leadership-section" aria-labelledby="leadership-title">
-      <div class="portrait-block">
-        <img src="./dr-max-justice-capitol.png" alt="Dr. Max Justice near the U.S. Capitol" width="900" height="900" loading="lazy">
+      <a class="portrait-block" href="/ai-security-ciso-profile" aria-label="Meet Dr. Max Justice and view his profile">
+        <picture>
+          <source srcset="./dr-max-justice-capitol-clean.png" media="(min-width: 621px)">
+          <img src="./dr-max-justice-capitol-clean.png" alt="Dr. Max Justice near the U.S. Capitol" width="1536" height="1024" loading="lazy">
+        </picture>
         <p>Expert-led. Evidence-minded. Human-authority first.</p>
-      </div>
+      </a>
       <div class="leadership-copy">
         <p class="document-label">03 / vCISO and executive security leadership</p>
-        <h2 id="leadership-title">Technology guidance that remains accountable to the mission.</h2>
-        <p>Dr. Max Justice brings cybersecurity, AI governance, technology, program, and executive leadership experience to organizations navigating consequential change. MJC can help leaders with AI governance, vendor risk, GRC, and compliance while defining the decision, establishing the evidence, identifying the accountable authority, and moving with an explicit risk boundary.</p>
+        <h2 id="leadership-title">Technology guidance accountable to your mission.</h2>
+        <p>Dr. Max Justice brings cybersecurity, AI governance, technology, program, and executive leadership to the work you are responsible for. You can use that judgment to define the decision, establish the evidence, identify accountable authority, and move with a risk boundary your team understands.</p>
         <div class="credential-line" aria-label="Selected public credentials">
           <span>Ph.D.</span><span>MBA</span><span>CISSP</span><span>PMP</span><span>LSSBB</span><span>U.S. veteran</span>
         </div>
@@ -332,7 +346,7 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
     <section id="resources" class="resource-index" aria-labelledby="resources-title">
       <div class="section-heading">
         <p class="document-label">Public resource index</p>
-        <h2 id="resources-title">The proof is distributed. The pathways stay connected.</h2>
+        <h2 id="resources-title">Start with the proof that answers your question.</h2>
       </div>
       <div class="resource-columns">
         <div>
@@ -365,7 +379,7 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
     <section class="agent-gateway" aria-labelledby="agent-title">
       <div>
         <p class="document-label">For human and agent visitors</p>
-        <h2 id="agent-title">Readable by design. Machine-readable by default.</h2>
+        <h2 id="agent-title">Built for you—and for the agents working with you.</h2>
       </div>
       <div class="agent-copy">
         <p>Every public capability, relationship, status, destination, and evidence boundary is also available as structured data. No visual interpretation or private interface is required.</p>
@@ -379,7 +393,7 @@ FORM: Candidate 6, The Decision Dossier, seed 7fc25101; staged as a threshold fr
     <section class="final-action" aria-labelledby="final-title">
       <div>
         <p class="document-label">Bring one decision that matters</p>
-        <h2 id="final-title">Start with the recommendation. Leave with the defensible next action.</h2>
+        <h2 id="final-title">What do you need to decide, protect, or improve next?</h2>
       </div>
       <div class="final-actions">
         <a class="button button-primary" href="https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html" data-event="final_challenge">Challenge one AI recommendation <span aria-hidden="true">↗</span></a>

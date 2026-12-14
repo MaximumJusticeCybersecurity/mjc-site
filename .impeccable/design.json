@@ -7,38 +7,38 @@
       "dossier-paper": {
         "role": "neutral",
         "displayName": "Dossier Paper",
-        "canonical": "#f1eee5",
+        "canonical": "#f5f2e9",
         "tonalRamp": ["#292721", "#4b4840", "#6e6a5f", "#918c7e", "#b5afa1", "#d0cbbf", "#e5e1d8", "#f7f5ef"]
       },
       "paper-bright": {
         "role": "neutral",
         "displayName": "Bright Paper",
-        "canonical": "#fffdf7",
-        "tonalRamp": ["#2b2924", "#514d45", "#777168", "#9d968a", "#c2bbaf", "#dfd9ce", "#f2eee6", "#fffdf7"]
+        "canonical": "#fffdf8",
+        "tonalRamp": ["#2b2924", "#514d45", "#777168", "#9d968a", "#c2bbaf", "#dfd9ce", "#f2eee6", "#fffdf8"]
       },
       "carbon-ink": {
         "role": "primary",
         "displayName": "Carbon Ink",
-        "canonical": "#14231f",
-        "tonalRamp": ["#07100e", "#14231f", "#243b34", "#365248", "#527064", "#789084", "#abc0b7", "#e0ebe6"]
+        "canonical": "#0b2030",
+        "tonalRamp": ["#050f17", "#0b2030", "#153a52", "#24536e", "#3c718d", "#6e96aa", "#adc7d4", "#e6eff4"]
       },
       "cobalt-action": {
         "role": "primary",
         "displayName": "Decision Cobalt",
-        "canonical": "#2457ff",
-        "tonalRamp": ["#07102e", "#0d1f66", "#123aa8", "#2457ff", "#4d78ff", "#7999ff", "#afc0ff", "#e8edff"]
+        "canonical": "#1769d2",
+        "tonalRamp": ["#07172e", "#0b3470", "#12529f", "#1769d2", "#4b8cdd", "#80afe9", "#b8d3f3", "#edf4fc"]
       },
-      "vermilion-review": {
+      "gold-review": {
         "role": "secondary",
-        "displayName": "Review Vermilion",
-        "canonical": "#e85236",
-        "tonalRamp": ["#361009", "#6a2012", "#9f321f", "#cf4228", "#e85236", "#f17b64", "#f6ad9f", "#fce4df"]
+        "displayName": "Review Gold",
+        "canonical": "#a96d16",
+        "tonalRamp": ["#271802", "#503006", "#7a4a0c", "#a96d16", "#c18b37", "#d9ad67", "#ecd2a1", "#fbf3e5"]
       },
-      "signal-approved": {
+      "signal-gold": {
         "role": "tertiary",
-        "displayName": "Signal Approved",
-        "canonical": "#b9ed5f",
-        "tonalRamp": ["#172509", "#314b13", "#507c1e", "#79ac35", "#b9ed5f", "#cff58e", "#e1f9bc", "#f6fde9"]
+        "displayName": "Signal Gold",
+        "canonical": "#d4aa4b",
+        "tonalRamp": ["#2f2308", "#5e4511", "#8f6719", "#bd8d2c", "#d4aa4b", "#e0bf70", "#ebd59d", "#faf2dc"]
       }
     },
     "typographyMeta": {
@@ -62,12 +62,12 @@
     "shadows": [
       {
         "name": "sheet-offset",
-        "value": "14px 14px 0 #2457ff",
+        "value": "14px 14px 0 #1769d2",
         "purpose": "Structural depth for the primary decision dossier."
       },
       {
         "name": "action-offset",
-        "value": "4px 4px 0 #14231f",
+        "value": "4px 4px 0 #0b2030",
         "purpose": "Pressed-sheet response on interactive actions."
       }
     ],
@@ -105,7 +105,7 @@
       "refersTo": "button-primary",
       "description": "Primary action in the decision dossier system.",
       "html": "<button class=\"ds-button-primary\">CHALLENGE A RECOMMENDATION <span aria-hidden=\"true\">↗</span></button>",
-      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:14px 19px;border:1px solid #2457ff;color:#fffdf7;background:#2457ff;font:900 1rem/1.2 Aptos,Segoe UI,Arial,sans-serif;transition:transform 180ms ease-out,box-shadow 180ms ease-out}.ds-button-primary:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #14231f}.ds-button-primary:focus-visible{outline:3px solid #2457ff;outline-offset:4px}"
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:14px 19px;border:1px solid #1769d2;color:#fffdf8;background:#1769d2;font:900 1rem/1.2 Aptos,Segoe UI,Arial,sans-serif;transition:transform 180ms ease-out,box-shadow 180ms ease-out}.ds-button-primary:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #0b2030}.ds-button-primary:focus-visible{outline:3px solid #1769d2;outline-offset:4px}"
     },
     {
       "name": "Dark Button",
@@ -113,7 +113,7 @@
       "refersTo": "button-dark",
       "description": "Secondary route action on light evidence fields.",
       "html": "<button class=\"ds-button-dark\">MEET DR. MAX JUSTICE <span aria-hidden=\"true\">↗</span></button>",
-      "css": ".ds-button-dark{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:14px 19px;border:1px solid #14231f;color:#fffdf7;background:#14231f;font:900 1rem/1.2 Aptos,Segoe UI,Arial,sans-serif;transition:transform 180ms ease-out,box-shadow 180ms ease-out}.ds-button-dark:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #b9ed5f}.ds-button-dark:focus-visible{outline:3px solid #2457ff;outline-offset:4px}"
+      "css": ".ds-button-dark{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:14px 19px;border:1px solid #0b2030;color:#fffdf8;background:#0b2030;font:900 1rem/1.2 Aptos,Segoe UI,Arial,sans-serif;transition:transform 180ms ease-out,box-shadow 180ms ease-out}.ds-button-dark:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #d4aa4b}.ds-button-dark:focus-visible{outline:3px solid #1769d2;outline-offset:4px}"
     },
     {
       "name": "Status Mark",
@@ -121,7 +121,7 @@
       "refersTo": "dossier-status",
       "description": "Compact textual state for review, gap, current, preserved, or advisory status.",
       "html": "<span class=\"ds-status\">CONTROLLED DEMO</span>",
-      "css": ".ds-status{display:inline-block;padding:4px 8px;border:1px solid #14231f;color:#14231f;background:#b9ed5f;font:900 .7rem/1.1 Aptos,Segoe UI,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}"
+      "css": ".ds-status{display:inline-block;padding:4px 8px;border:1px solid #0b2030;color:#0b2030;background:#d4aa4b;font:900 .7rem/1.1 Aptos,Segoe UI,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}"
     },
     {
       "name": "Decision Dossier",
@@ -129,7 +129,7 @@
       "refersTo": "decision-dossier",
       "description": "Inspectible example file connecting a recommendation to a defensible record.",
       "html": "<section class=\"ds-dossier\"><div class=\"ds-dossier-head\"><span>ILLUSTRATIVE RECORD</span><b>EXAMPLE REVIEW</b></div><div class=\"ds-dossier-body\"><small>AI RECOMMENDATION</small><strong>Approve vendor as low risk</strong></div><div class=\"ds-dossier-row\"><span>RISK IF WRONG</span><b>HIGH</b></div><div class=\"ds-dossier-foot\">AI TRUST DECISION RECORD</div></section>",
-      "css": ".ds-dossier{width:min(520px,100%);border:1px solid #14231f;background:#fffdf7;box-shadow:14px 14px 0 #2457ff;font-family:Aptos,Segoe UI,Arial,sans-serif}.ds-dossier-head{display:flex;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid #b8beb3;font-size:.7rem;font-weight:900;letter-spacing:.08em}.ds-dossier-head b{padding:3px 7px;border:1px solid #2457ff;color:#2457ff}.ds-dossier-body{padding:28px 24px;background:#e5eaff}.ds-dossier-body small,.ds-dossier-row span{display:block;font-size:.7rem;font-weight:900;letter-spacing:.1em}.ds-dossier-body strong{display:block;margin-top:8px;font:900 2.5rem/.98 Arial Narrow,Aptos Display,Arial,sans-serif}.ds-dossier-row{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid #b8beb3}.ds-dossier-row b{border:1px solid #8b280f;padding:3px 7px;color:#8b280f;background:#ffd3c9}.ds-dossier-foot{padding:18px;color:#b9ed5f;background:#14231f;font-weight:900;letter-spacing:.08em}"
+      "css": ".ds-dossier{width:min(520px,100%);border:1px solid #0b2030;background:#fffdf8;box-shadow:14px 14px 0 #1769d2;font-family:Aptos,Segoe UI,Arial,sans-serif}.ds-dossier-head{display:flex;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid #c9d0d2;font-size:.7rem;font-weight:900;letter-spacing:.08em}.ds-dossier-head b{padding:3px 7px;border:1px solid #1769d2;color:#1769d2}.ds-dossier-body{padding:28px 24px;background:#eaf2fa}.ds-dossier-body small,.ds-dossier-row span{display:block;font-size:.7rem;font-weight:900;letter-spacing:.1em}.ds-dossier-body strong{display:block;margin-top:8px;font:900 2.5rem/.98 Arial Narrow,Aptos Display,Arial,sans-serif}.ds-dossier-row{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid #c9d0d2}.ds-dossier-row b{border:1px solid #684007;padding:3px 7px;color:#684007;background:#f1dfb5}.ds-dossier-foot{padding:18px;color:#d4aa4b;background:#0b2030;font-weight:900;letter-spacing:.08em}"
     },
     {
       "name": "Masthead Navigation",
@@ -137,7 +137,7 @@
       "refersTo": "primary-navigation",
       "description": "Institutional navigation that collapses into an explicit Menu control.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Preview\"><a href=\"#\">Intelligence</a><a href=\"#\">Assurance</a><a href=\"#\">Leadership</a><button>Menu <span aria-hidden=\"true\">+</span></button></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:16px;border-bottom:1px solid #b8beb3;color:#14231f;background:#f1eee5;font:800 .9rem/1 Aptos,Segoe UI,Arial,sans-serif}.ds-nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}.ds-nav a:hover{border-color:#2457ff}.ds-nav button{display:inline-flex;gap:12px;padding:9px 12px;border:1px solid #14231f;color:inherit;background:transparent;font:inherit}.ds-nav :focus-visible{outline:3px solid #2457ff;outline-offset:4px}@media(max-width:620px){.ds-nav a{display:none}}"
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:16px;border-bottom:1px solid #c9d0d2;color:#0b2030;background:#f5f2e9;font:800 .9rem/1 Aptos,Segoe UI,Arial,sans-serif}.ds-nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}.ds-nav a:hover{border-color:#1769d2}.ds-nav button{display:inline-flex;gap:12px;padding:9px 12px;border:1px solid #0b2030;color:inherit;background:transparent;font:inherit}.ds-nav :focus-visible{outline:3px solid #1769d2;outline-offset:4px}@media(max-width:620px){.ds-nav a{display:none}}"
     }
   ],
   "narrative": {

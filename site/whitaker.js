@@ -21,14 +21,15 @@
     answers: {},
     fit: 'Unknown',
     score: 0,
-    source: 'MJC website Whitaker Trust Concierge',
+    source: 'MJC website Sky Intelligence Guide',
     muted: true,
     lastMessage: '',
-    freeTextNeed: ''
+    freeTextNeed: '',
+    voiceName: ''
   };
 
-  const identityLabel = 'MJC Trust Concierge';
-  const identityPlain = 'I am Whitaker, the MJC Trust Concierge. I help route cybersecurity, AI governance, vCISO, compliance, and Decision Assurance conversations to the right next action.';
+  const identityLabel = 'Sky / MJC Intelligence Guide';
+  const identityPlain = 'I help route cybersecurity, AI governance, vCISO, compliance, and Decision Assurance conversations to the right next action. This audio is a browser fallback device voice, not the recorded Sky voice.';
 
   const intentLabels = {
     cybershield: 'Challenge an AI recommendation',
@@ -98,15 +99,21 @@
 
   function chooseVoice() {
     const voices = window.speechSynthesis?.getVoices?.() || [];
+    if (S.voiceName) {
+      const selected = voices.find(voice => voice.name === S.voiceName);
+      if (selected) return selected;
+    }
     const ranked = [
       /Microsoft Aria/i,
-      /Microsoft Guy/i,
-      /Microsoft David/i,
+      /Jenny/i,
+      /Ava/i,
+      /Samantha/i,
       /Google US English/i,
       /Google UK English Male/i,
       /Alex/i,
       /Daniel/i,
-      /Samantha/i,
+      /Guy/i,
+      /David/i,
       /en-US/i,
       /English/i
     ];
@@ -204,7 +211,7 @@
   function leadPacket() {
     const a = S.answers;
     return [
-      'Lead ID: pending', `Created date: ${new Date().toISOString()}`, `Source: ${S.source}`, 'Agent: Whitaker', 'Role: MJC Trust Concierge', 'Owner: Dr. Max Justice', '',
+      'Lead ID: pending', `Created date: ${new Date().toISOString()}`, `Source: ${S.source}`, 'Agent: Sky', 'Role: MJC Intelligence Guide', 'Owner: Dr. Max Justice', '',
       `Organization: ${a.organization || ''}`, `Contact name: ${a.name || ''}`, `Contact role: ${a.role || ''}`, `Contact email: ${a.email || ''}`, '',
       `Need category: ${intentLabels[S.intent] || S.intent || ''}`, `Initial need: ${S.freeTextNeed || ''}`, `Decision/business context: ${a.context || ''}`, `Urgency source: ${a.urgency || ''}`, `Decision owner or authority path: ${a.owner || ''}`, `Evidence pain or security concern: ${a.evidence || ''}`, '',
       `Fit classification: ${S.fit}`, `Fit score: ${S.score}/100`, 'Pricing status: Not discussed', 'Sensitive-data status: Warning given.  No sensitive data requested.',
@@ -232,9 +239,15 @@
       if (a === 'restart') reset();
       if (a === 'voice-intent') listenFor('intent', body.querySelector('[name="freeTextNeed"]'));
       if (a === 'toggle-mute') toggleMute();
-      if (a === 'repeat') say(S.lastMessage || 'Whitaker is ready.');
+      if (a === 'repeat') say(S.lastMessage || 'Sky is ready.');
       if (a === 'who') showIdentity();
+      if (a === 'preview-voice') previewVoice();
     }));
+    const voiceSelect = body.querySelector('[data-sky-voice]');
+    if (voiceSelect) voiceSelect.addEventListener('change', () => {
+      S.voiceName = voiceSelect.value;
+      try { window.localStorage.setItem('mjc-sky-voice', S.voiceName); } catch (_) {}
+    });
     body.querySelectorAll('[data-voice-field]').forEach(btn => btn.addEventListener('click', () => {
       const field = btn.dataset.voiceField; listenFor(field, body.querySelector(`[name="${field}"]`));
     }));
@@ -246,9 +259,31 @@
     say(identityPlain);
   }
 
+  function englishVoiceOptions() {
+    const voices = window.speechSynthesis?.getVoices?.() || [];
+    return voices
+      .filter(voice => /^en(?:-|_)/i.test(voice.lang))
+      .sort((a, b) => Number(b.localService) - Number(a.localService) || a.name.localeCompare(b.name));
+  }
+
+  function voiceOptionsMarkup() {
+    const options = englishVoiceOptions();
+    const current = S.voiceName;
+    return `<option value="">System default</option>${options.map(voice => `<option value="${esc(voice.name)}"${voice.name === current ? ' selected' : ''}>${esc(voice.name)}${voice.localService ? '' : ' (online)'}</option>`).join('')}`;
+  }
+
+  function previewVoice() {
+    const select = body.querySelector('[data-sky-voice]');
+    if (select) S.voiceName = select.value;
+    S.muted = false;
+    notice('Playing browser fallback voice preview.');
+    say('This is a browser fallback device voice, not the recorded Sky voice. Tell me what decision, risk, or business question you want to work through.');
+    track('sky_voice_previewed');
+  }
+
   function renderStart() {
     S.step = 'start';
-    shell(`<div class="wj-msg"><b>Welcome to Maximum Justice Cybersecurity.</b><br>I’m Whitaker, your <b>${identityLabel}</b>.  I help route real security, compliance, AI governance, and Decision Assurance needs to the right next action.</div><div class="wj-msg wj-warn"><b>Clean-room rule:</b> Do not share passwords, secrets, private keys, regulated data, confidential customer data, or active incident details here.</div><form class="wj-form" id="wj-need"><label>Tell me what you need<input name="freeTextNeed" placeholder="Example: I need help challenging an AI vendor-risk recommendation."></label><div class="wj-row"><button class="wj-btn" type="button" data-action="voice-intent">🎙 Speak</button><button class="wj-btn primary" type="submit">Route me</button></div></form><div class="wj-actions"><button class="wj-btn" data-action="start">Use buttons instead</button><button class="wj-btn" data-action="who">What does Whitaker do?</button><button class="wj-btn" data-action="toggle-mute">${S.muted ? '🔇 Voice off.  Enable speech.' : '🔊 Voice on.  Mute.'}</button><a class="wj-btn" href="${C.example}" target="_blank" rel="noopener" data-track="whitaker_example_clicked">See the 3-Minute Vendor-Risk Example</a><a class="wj-btn" href="${C.calendly}" target="_blank" rel="noopener" data-track="whitaker_direct_calendly_clicked">Schedule a Scope Conversation</a></div><div class="wj-small">You can speak, type, click buttons, or combine all three.  Voice quality depends on the browser.  Chrome or Edge usually works best.</div>`);
+    shell(`<div class="wj-msg"><b>Welcome to Maximum Justice Cybersecurity.</b><br>Sky is the MJC Intelligence Guide for text, routing, and approved next steps. Tell me what you are trying to protect, improve, or decide.</div><div class="wj-msg wj-warn"><b>Clean-room rule:</b> Do not share passwords, secrets, private keys, regulated data, confidential customer data, or active incident details here.</div><form class="wj-form" id="wj-need"><label>What matters most to your mission?<input name="freeTextNeed" value="${esc(S.freeTextNeed)}" placeholder="Example: I need help challenging an AI vendor-risk recommendation."></label><div class="wj-row"><button class="wj-btn" type="button" data-action="voice-intent">🎙 Speak to the browser</button><button class="wj-btn primary" type="submit">Route me</button></div></form><details class="wj-voice-details"><summary>Device voice fallback and choices</summary><label>Available browser voices<select data-sky-voice>${voiceOptionsMarkup()}</select></label><button class="wj-btn" type="button" data-action="preview-voice">▶ Listen to this device voice</button><p class="wj-small"><b>Not the recorded Sky voice.</b> The optional audio preview and read-aloud controls use this browser's installed device voice. Choices vary by device; Vercel hosting does not replace or limit them.</p></details><div class="wj-actions"><button class="wj-btn" data-action="start">Use buttons instead</button><button class="wj-btn" data-action="who">What does Sky do?</button><button class="wj-btn" data-action="toggle-mute">${S.muted ? '🔇 Device voice off. Enable fallback.' : '🔊 Device voice on. Mute.'}</button><a class="wj-btn" href="${C.example}" target="_blank" rel="noopener" data-track="whitaker_example_clicked">See the 3-Minute Vendor-Risk Example</a><a class="wj-btn" href="${C.calendly}" target="_blank" rel="noopener" data-track="whitaker_direct_calendly_clicked">Schedule a Scope Conversation</a></div><div class="wj-small">Speak, type, click, or combine all three. Recorded Sky audio is separate from browser voice fallback.</div>`);
     body.querySelector('#wj-need').addEventListener('submit', e => { e.preventDefault(); const text = new FormData(e.currentTarget).get('freeTextNeed') || ''; if (text.trim()) handleFreeTextNeed(text.trim()); else renderIntent(); });
     say(identityPlain);
   }
@@ -286,20 +321,35 @@
   }
 
   function copyPacket() { const text = leadPacket(); navigator.clipboard?.writeText(text).then(() => notice('CRM packet copied.')).catch(() => notice('Copy failed.  Select the packet text manually.')); track('whitaker_packet_copied', { fit: S.fit, intent: S.intent }); }
-  function toggleMute() { S.muted = !S.muted; if (S.muted && window.speechSynthesis) window.speechSynthesis.cancel(); notice(S.muted ? 'Whitaker voice muted.' : 'Whitaker voice enabled.'); if (!S.muted) say('Voice enabled. Whitaker can speak summaries.'); renderCurrent(); }
+  function toggleMute() { S.muted = !S.muted; if (S.muted && window.speechSynthesis) window.speechSynthesis.cancel(); notice(S.muted ? 'Sky voice muted.' : 'Sky voice enabled.'); if (!S.muted) say('Voice enabled. Sky can speak summaries.'); renderCurrent(); }
   function renderCurrent() { ({ start: renderStart, intent: renderIntent, contact: renderContact, qualify: renderQualify, result: renderResult }[S.step] || renderStart)(); }
   function notice(text) { const n = document.createElement('div'); n.className = 'wj-toast'; n.textContent = text; document.body.appendChild(n); setTimeout(() => n.remove(), 2400); }
   function reset() { S.step = 'start'; S.intent = ''; S.answers = {}; S.fit = 'Unknown'; S.score = 0; S.freeTextNeed = ''; renderStart(); }
 
   const style = document.createElement('style');
-  style.textContent = `.wj-launch{position:fixed;right:22px;bottom:22px;z-index:99999;border:1px solid #48d9ff;background:linear-gradient(180deg,#48d9ff,#18a9cf);color:#03111d;border-radius:999px;padding:13px 17px;font-weight:950;box-shadow:0 18px 45px rgba(0,0,0,.46);cursor:pointer;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif}.wj-panel{position:fixed;right:22px;bottom:82px;z-index:99999;width:min(490px,calc(100vw - 28px));max-height:calc(100vh - 108px);overflow:auto;background:#071625;color:#f7fbff;border:1px solid #29475e;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.72);font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;display:none}.wj-panel.open{display:block}.wj-head{display:flex;justify-content:space-between;gap:12px;padding:18px;border-bottom:1px solid rgba(72,217,255,.24)}.wj-eyebrow{color:#48d9ff;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:950}.wj-title{font-weight:950;font-size:1.1rem}.wj-close{background:transparent;color:#b8c7d5;border:0;font-size:1.5rem;cursor:pointer}.wj-progress{height:5px;background:#0f2030}.wj-progress span{display:block;height:100%;background:linear-gradient(90deg,#48d9ff,#78e0a5);transition:width .22s ease}.wj-msg{background:rgba(255,255,255,.052);border:1px solid rgba(184,199,213,.16);border-radius:16px;padding:12px 13px;margin:12px 18px;color:#dce9f5;line-height:1.45}.wj-warn{border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.09)}.wj-actions{display:grid;gap:8px;margin:12px 18px}.wj-btn{border:1px solid #29475e;background:rgba(255,255,255,.055);color:#f7fbff;border-radius:999px;padding:10px 12px;font-weight:850;text-align:center;cursor:pointer;text-decoration:none;display:block}.wj-btn:hover{border-color:#48d9ff}.wj-btn.primary{background:linear-gradient(180deg,rgba(72,217,255,.31),rgba(72,217,255,.12));border-color:#48d9ff}.wj-btn.subtle{color:#b8c7d5}.wj-btn.intent{text-align:left;border-radius:14px}.wj-form{display:grid;gap:9px;margin:12px 18px}.wj-form label{font-size:.83rem;color:#b8c7d5;font-weight:850}.wj-input-wrap{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start}.wj-form input,.wj-form textarea{width:100%;border:1px solid #29475e;background:#0f2030;color:#f7fbff;border-radius:12px;padding:10px;font:inherit;margin-top:4px}.wj-form textarea{min-height:78px;resize:vertical}.wj-mic{margin-top:4px;border:1px solid #29475e;background:#102337;color:#f7fbff;border-radius:12px;padding:9px 10px;cursor:pointer}.wj-listening .wj-mic,.wj-listening .wj-btn{border-color:#78e0a5;box-shadow:0 0 0 3px rgba(120,224,165,.18)}.wj-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wj-card{margin:12px 18px;border:1px solid rgba(72,217,255,.24);border-radius:16px;background:#0b1b2a;overflow:hidden}.wj-card-title{padding:10px 12px;color:#48d9ff;font-weight:950;border-bottom:1px solid rgba(72,217,255,.16)}.wj-card pre{white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;color:#dce9f5;font-size:.82rem;max-height:220px;overflow:auto}.wj-toast{position:fixed;right:22px;bottom:82px;z-index:100000;background:#102337;color:#f7fbff;border:1px solid #48d9ff;border-radius:999px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;font-weight:850}.wj-small{font-size:.82rem;color:#b8c7d5;margin:12px 18px;line-height:1.4}@media(max-width:520px){.wj-launch{right:12px;bottom:12px}.wj-panel{right:12px;bottom:66px;width:calc(100vw - 24px)}.wj-row{grid-template-columns:1fr}}`;
+  style.textContent = `.wj-launch{position:fixed;right:22px;bottom:22px;z-index:99999;border:1px solid #0b2030;background:#d4aa4b;color:#0b2030;padding:13px 17px;font-weight:950;box-shadow:6px 6px 0 #0b2030;cursor:pointer;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif}.wj-panel{position:fixed;right:22px;bottom:82px;z-index:99999;width:min(490px,calc(100vw - 28px));max-height:calc(100vh - 108px);overflow:auto;background:#0b2030;color:#fffdf8;border:1px solid #d4aa4b;box-shadow:10px 10px 0 #1769d2;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;display:none}.wj-panel.open{display:block}.wj-head{display:flex;justify-content:space-between;gap:12px;padding:18px;border-bottom:1px solid #526873}.wj-eyebrow{color:#d4aa4b;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:950}.wj-title{font-weight:950;font-size:1.1rem}.wj-close{background:transparent;color:#d9e2e7;border:0;font-size:1.5rem;cursor:pointer}.wj-progress{height:5px;background:#15384b}.wj-progress span{display:block;height:100%;background:#d4aa4b}.wj-msg{background:#102f42;border:1px solid #526873;padding:12px 13px;margin:12px 18px;color:#d9e2e7;line-height:1.45}.wj-warn{border-color:#d4aa4b;background:#253b43}.wj-actions{display:grid;gap:8px;margin:12px 18px}.wj-btn{border:1px solid #70818b;background:#102f42;color:#fffdf8;padding:10px 12px;font-weight:850;text-align:center;cursor:pointer;text-decoration:none;display:block}.wj-btn:hover{border-color:#d4aa4b}.wj-btn.primary{background:#1769d2;border-color:#1769d2;color:#fff}.wj-btn.subtle{color:#bdcbd2}.wj-btn.intent{text-align:left}.wj-form{display:grid;gap:9px;margin:12px 18px}.wj-form label{font-size:.83rem;color:#cdd9df;font-weight:850}.wj-input-wrap{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start}.wj-form input,.wj-form textarea,.wj-voice-details select{width:100%;border:1px solid #70818b;background:#15384b;color:#fffdf8;padding:10px;font:inherit;margin-top:4px}.wj-form textarea{min-height:78px;resize:vertical}.wj-mic{margin-top:4px;border:1px solid #70818b;background:#1769d2;color:#fffdf8;padding:9px 10px;cursor:pointer}.wj-listening .wj-mic,.wj-listening .wj-btn{border-color:#d4aa4b;box-shadow:0 0 0 3px rgba(212,170,75,.18)}.wj-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wj-card{margin:12px 18px;border:1px solid #1769d2;background:#071923;overflow:hidden}.wj-card-title{padding:10px 12px;color:#d4aa4b;font-weight:950;border-bottom:1px solid #526873}.wj-card pre{white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;color:#d9e2e7;font-size:.82rem;max-height:220px;overflow:auto}.wj-voice-details{margin:12px 18px;border:1px solid #526873;background:#071923;padding:12px}.wj-voice-details summary{cursor:pointer;color:#d4aa4b;font-weight:900}.wj-voice-details label{display:block;margin-top:12px;color:#cdd9df;font-size:.82rem;font-weight:800}.wj-voice-details .wj-btn{margin-top:10px}.wj-toast{position:fixed;right:22px;bottom:82px;z-index:100000;background:#071923;color:#fffdf8;border:1px solid #d4aa4b;padding:10px 14px;box-shadow:6px 6px 0 #1769d2;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;font-weight:850}.wj-small{font-size:.82rem;color:#bdcbd2;margin:12px 18px;line-height:1.4}.wj-voice-details .wj-small{margin:10px 0 0}@media(max-width:520px){.wj-launch{right:12px;bottom:12px}.wj-panel{right:12px;bottom:66px;width:calc(100vw - 24px)}.wj-row{grid-template-columns:1fr}}`;
   document.head.appendChild(style);
 
-  const launch = document.createElement('button'); launch.type = 'button'; launch.className = 'wj-launch'; launch.textContent = 'Ask Whitaker'; launch.setAttribute('aria-haspopup', 'dialog'); document.body.appendChild(launch);
-  const panel = document.createElement('section'); panel.className = 'wj-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Whitaker MJC Trust Concierge'); panel.innerHTML = `<div class="wj-head"><div><div class="wj-eyebrow">${identityLabel}</div><div class="wj-title">Whitaker</div></div><button class="wj-close" type="button" aria-label="Close Whitaker">×</button></div><div id="wj-body"></div>`; document.body.appendChild(panel);
+  const launch = document.createElement('button'); launch.type = 'button'; launch.className = 'wj-launch'; launch.textContent = 'Ask Sky'; launch.setAttribute('aria-haspopup', 'dialog'); launch.setAttribute('aria-label', 'Ask Sky, MJC Intelligence Guide'); document.body.appendChild(launch);
+  const panel = document.createElement('section'); panel.className = 'wj-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Sky MJC Intelligence Guide'); panel.innerHTML = `<div class="wj-head"><div><div class="wj-eyebrow">${identityLabel}</div><div class="wj-title">Sky</div></div><button class="wj-close" type="button" aria-label="Close Sky">×</button></div><div id="wj-body"></div>`; document.body.appendChild(panel);
   body = panel.querySelector('#wj-body');
-  launch.addEventListener('click', () => { S.opened = !S.opened; panel.classList.toggle('open', S.opened); track('whitaker_opened'); });
+  function openSky(options = {}) {
+    if (options.need) {
+      S.freeTextNeed = options.need;
+      renderStart();
+    }
+    S.opened = true;
+    panel.classList.add('open');
+    track('sky_opened', { prefilled: Boolean(options.need) });
+  }
+  launch.addEventListener('click', () => { if (S.opened) { S.opened = false; panel.classList.remove('open'); } else { openSky(); } });
+  window.addEventListener('mjc:sky:open', event => openSky(event.detail || {}));
+  window.MJCSky = { open: openSky, previewVoice };
   panel.querySelector('.wj-close').addEventListener('click', () => { S.opened = false; panel.classList.remove('open'); if (window.speechSynthesis) window.speechSynthesis.cancel(); });
-  if (window.speechSynthesis?.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = () => {};
+  try { S.voiceName = window.localStorage.getItem('mjc-sky-voice') || ''; } catch (_) {}
+  if (window.speechSynthesis?.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', () => {
+    const select = body.querySelector('[data-sky-voice]');
+    if (select) select.innerHTML = voiceOptionsMarkup();
+  });
   renderStart();
 })();

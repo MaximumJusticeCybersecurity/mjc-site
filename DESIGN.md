@@ -2,15 +2,15 @@
 name: Maximum Justice Cybersecurity
 description: Executive decision evidence for humans and machine-readable context for agents.
 colors:
-  dossier-paper: "#f1eee5"
-  paper-bright: "#fffdf7"
-  carbon-ink: "#14231f"
-  soft-ink: "#31443e"
-  file-rule: "#b8beb3"
-  cobalt-action: "#2457ff"
-  vermilion-review: "#e85236"
-  signal-approved: "#b9ed5f"
-  blue-wash: "#e5eaff"
+  dossier-paper: "#f5f2e9"
+  paper-bright: "#fffdf8"
+  carbon-ink: "#0b2030"
+  soft-ink: "#42545f"
+  file-rule: "#c9d0d2"
+  cobalt-action: "#1769d2"
+  gold-review: "#a96d16"
+  signal-gold: "#d4aa4b"
+  blue-wash: "#eaf2fa"
 typography:
   display:
     fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
@@ -66,7 +66,7 @@ components:
 
 The MJC web system treats intelligence and assurance as evidence in an executive file, not as features on a generic cybersecurity dashboard. Its authority comes from hierarchy, rules, status language, and specific decision artifacts. The result is institutional without feeling bureaucratic, technical without hacker imagery, and modern without hiding human accountability.
 
-The world is primarily bone, carbon, and cobalt, with vermilion reserved for review or gaps and signal green reserved for constrained positive states. Rectangular geometry, file tabs, labeled stamps, strong ruled bands, and oversized condensed type create continuity from the first viewport through resources and agent discovery.
+The world is primarily warm ivory, deep navy, and MJC blue, with gold reserved for review, emphasis, and the Sky entry point. Rectangular geometry, file tabs, labeled stamps, strong ruled bands, and oversized condensed type create continuity from the first viewport through resources and agent discovery.
 
 **Key Characteristics:**
 
@@ -86,8 +86,8 @@ The palette uses a full-page field strategy rather than scattered accent decorat
 
 ### Secondary
 
-- **Review Vermilion** (`colors.vermilion-review`): visible review, gaps, exceptions, and illustrative-file markings. It must not be used as a fear or urgency device.
-- **Signal Green** (`colors.signal-approved`): final actions, constrained positive states, and high-contrast highlights on carbon fields.
+- **Review Gold** (`colors.gold-review`): visible review, gaps, exceptions, and illustrative-file markings. It must not be used as a fear or urgency device.
+- **Signal Gold** (`colors.signal-gold`): the Sky entry point, final actions, constrained positive states, and high-contrast highlights on navy fields.
 
 ### Neutral
 
@@ -98,6 +98,8 @@ The palette uses a full-page field strategy rather than scattered accent decorat
 - **Inspection Wash** (`colors.blue-wash`): selected content and dossier surfaces where cobalt needs a lower-intensity field.
 
 **The Evidence-Color Rule.** A status color must always carry a text label. Never communicate gap, hold, current, or review state by color alone.
+
+**The Four-Role Rule.** Use warm ivory, navy, MJC blue, and restrained gold as the public palette. Do not introduce a new hue for each section.
 
 ## Typography
 
@@ -118,7 +120,7 @@ The display face is compressed, forceful, and editorial. Body copy stays neutral
 
 ## Layout
 
-The homepage uses a wide horizontal system with a maximum working width of 1500px and the `page-gutter` token. The desktop hero divides the offer and evidence example into asymmetric columns. Below 1180px, the page becomes a deliberate vertical file and navigation becomes a Menu control. At mobile widths, major action rows and tables become single-column content without changing their labels or meaning.
+The homepage uses a wide horizontal system with a maximum working width of 1500px and the `page-gutter` token. The desktop hero divides the offer and evidence example into asymmetric columns. Below 1180px, the page becomes a deliberate vertical file and navigation becomes a Menu control. At mobile widths, major action rows and tables become single-column content without changing their labels or meaning. The Dr. Max Justice image uses a clean asset and a face-centered crop at every breakpoint, with no embedded words to lose.
 
 Section rhythm alternates dense evidence fields with quieter editorial statements. Large sections use the `section` spacing token, while controls and labels cluster tightly enough to read as one file entry.
 
@@ -126,7 +128,7 @@ Section rhythm alternates dense evidence fields with quieter editorial statement
 
 ## Elevation & Depth
 
-The system is flat by default. Depth appears as a hard, offset structural shadow where it identifies a file layer: the decision dossier uses `14px 14px 0 var(--cobalt)`, the Brain window uses `18px 18px 0 #2d433b`, and a button state uses a `4px 4px 0 var(--ink)` response. These shadows represent offset evidence sheets rather than floating surfaces.
+The system is flat by default. Depth appears as a hard, offset structural shadow where it identifies a file layer: the decision dossier uses `14px 14px 0 var(--cobalt)`, the Brain window uses `18px 18px 0 #174b73`, and a button state uses a `4px 4px 0 var(--ink)` response. These shadows represent offset evidence sheets rather than floating surfaces.
 
 No diffuse glow, glass panel, or zero-offset colored halo is part of the system.
 
@@ -150,13 +152,15 @@ The only deliberate softness comes from the paper texture and text contrast; it 
 - **Light:** Bright-paper field with carbon text and a one-pixel border.
 - **Hover / Focus:** Actions move up and left by two pixels and gain a hard four-pixel offset sheet. Keyboard focus uses a three-pixel cobalt outline.
 
+The Sky entry action uses the signal-gold field and opens the guide. Browser speech is always labeled as fallback device voice and is never represented as the recorded Sky voice.
+
 ### Capability Pathways
 
 Three adjacent keyboard-operable tabs represent Intelligence, Assurance, and Leadership. The selected path reverses to carbon and bright paper. Below it, a single active panel explains capability, current scope, and two actions; the other panels remain hidden rather than duplicating content.
 
 ### Decision Dossier
 
-The signature component is a bordered evidence file containing a header, recommendation, ordered review steps, explicit status labels, and an AI Trust Decision Record output band. Demonstration content must be visibly labeled illustrative.
+The signature component is a bordered evidence file containing a header, recommendation, ordered review steps, explicit status labels, and an AI Trust Decision Record output band. Demonstration content must be visibly labeled illustrative. Every evidence row links to the authority method.
 
 ### Capability Register
 
@@ -179,6 +183,8 @@ The public demo frame uses a dark window bar with a visible fictional-data state
 - **Do** use hard file rules, labels, large type, and field color to distinguish sections.
 - **Do** keep machine-readable versions of public capabilities synchronized with the visual page.
 - **Do** use the dossier form for decision examples, review stages, records, and provenance.
+- **Do** make every card-like surface open a route, select a state, or invoke a real action.
+- **Do** identify recorded Sky audio separately from browser speech fallback.
 
 ### Don't:
 
@@ -186,5 +192,6 @@ The public demo frame uses a dark window bar with a visible fictional-data state
 - **Don't** present illustrative recommendation data as an actual customer decision.
 - **Don't** remove status labels and rely on color alone.
 - **Don't** describe CORE, TrustMap, or future capabilities as current production offerings without owner-confirmed evidence.
+- **Don't** crop embedded text into a portrait. Use a clean portrait asset and preserve the face and Capitol context across aspect ratios.
 - **Don't** replace human approval with autonomous-action language.
 - **Don't** change public domains, DNS, email, analytics receipt, or production release from visual work alone.

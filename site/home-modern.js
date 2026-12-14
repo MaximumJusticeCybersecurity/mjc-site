@@ -66,6 +66,28 @@
     });
   });
 
+  document.querySelectorAll('[data-sky-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (window.MJCSky?.open) {
+        window.MJCSky.open();
+      } else {
+        window.dispatchEvent(new CustomEvent('mjc:sky:open'));
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-sky-brief]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const need = new FormData(form).get('need')?.toString().trim() || '';
+      if (window.MJCSky?.open) {
+        window.MJCSky.open({ need });
+      } else {
+        window.dispatchEvent(new CustomEvent('mjc:sky:open', { detail: { need } }));
+      }
+    });
+  });
+
   document.querySelectorAll('[data-event]').forEach((link) => {
     link.addEventListener('click', () => {
       const eventName = link.dataset.event;

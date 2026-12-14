@@ -10,6 +10,8 @@ test('homepage presents the three owner-approved capability pathways and actions
   for (const text of [
     'Intelligence you can trust.',
     'Decisions you can defend.',
+    'Ask Sky where to start',
+    'What are you trying to protect, improve, or decide?',
     'Experience the Brain',
     'Challenge one AI recommendation',
     'Meet Dr. Max Justice'
@@ -20,6 +22,10 @@ test('homepage presents the three owner-approved capability pathways and actions
   assert.match(homepage, /data-pathway="intelligence"/);
   assert.match(homepage, /data-pathway="assurance"/);
   assert.match(homepage, /data-pathway="leadership"/);
+  assert.match(homepage, /dr-max-justice-capitol-clean\.png/);
+  assert.match(homepage, /aria-label="Meet Dr\. Max Justice and view his profile"/);
+  assert.match(homepage, /data-sky-brief/);
+  assert.match(homepage, /Technology guidance accountable to your mission/);
 });
 
 test('homepage preserves CyberShield evidence and human-authority boundaries', () => {
@@ -29,6 +35,13 @@ test('homepage preserves CyberShield evidence and human-authority boundaries', (
   assert.match(homepage, /AI Trust Decision Record/);
   assert.match(homepage, /Human authority stays human\./);
   assert.doesNotMatch(homepage, /(?:MJC|CyberShield) autonomously approves/i);
+});
+
+test('homepage evidence rows and capability cards remain actionable', () => {
+  assert.match(homepage, /<li><a href="\/ai-decision-assurance">/);
+  assert.match(homepage, /class="case-state">Review/);
+  assert.match(homepage, /data-sky-open/);
+  assert.match(homepage, /What do you need to decide, protect, or improve next/);
 });
 
 test('machine-readable catalog distinguishes capability status and evidence boundaries', () => {

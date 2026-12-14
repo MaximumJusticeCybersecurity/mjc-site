@@ -1,7 +1,7 @@
 import { cp, rm, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const loader = `\n<script>window.WHITAKER_VOICE_RUNTIME_URL='https://voice.maximumjusticecybersecurity.com';</script>\n<script src="/whitaker-server-tts-client.js?v=1.0.0" defer></script>\n<script src="/whitaker.js?v=4.1.0" defer></script>\n`;
+const loader = `\n<script src="/whitaker.js?v=4.2.0" defer></script>\n`;
 
 const gateMarkup = `
 <section id="guide-access-gate" class="guide-gate" aria-labelledby="guide-access-title">
@@ -110,4 +110,4 @@ await injectGuideGate();
 await bundleSquarespaceGuidePromotion();
 await registerCleanCampaignRoutes();
 await injectWhitaker('dist');
-console.log('MJC website copied to dist/, campaign clean routes registered, guide access gate applied, Squarespace guide promotion bundled, and Whitaker injected.');
+console.log('MJC website copied to dist/, campaign clean routes registered, guide access gate applied, Squarespace guide promotion bundled, and Sky guide injected.');
