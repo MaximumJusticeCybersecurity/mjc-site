@@ -29,6 +29,18 @@ test('Managed AI page keeps human authority and CyberShield proof visible', () =
   assert.match(source, /defensible AI Trust Decision Record/);
 });
 
+test('every Managed AI deliverable includes a plain-language description', () => {
+  const deliverableBlocks = [...source.matchAll(/<div class="deliverables">([\s\S]*?)<\/div>/g)];
+  assert.equal(deliverableBlocks.length, 3);
+  for (const [, block] of deliverableBlocks) {
+    const items = [...block.matchAll(/<span><strong>([^<]+)<\/strong><small>([^<]+)<\/small><\/span>/g)];
+    assert.ok(items.length >= 5, 'Each service must explain at least five deliverables');
+    for (const [, label, description] of items) {
+      assert.ok(label.length > 2 && description.length > 20, `Incomplete deliverable detail: ${label}`);
+    }
+  }
+});
+
 test('Managed AI route has an explicit rewrite and same-origin document header', () => {
   assert.deepEqual(
     config.rewrites?.find((rule) => rule.source === '/managed-ai'),
