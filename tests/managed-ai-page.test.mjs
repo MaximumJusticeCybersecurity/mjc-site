@@ -39,6 +39,9 @@ test('MadMax MJC Trust Concierge remains a sticky interactive MJC orb', () => {
   assert.match(whitaker, /aria-haspopup/, 'aria-haspopup is not preserved');
   assert.match(whitaker, /aria-expanded/);
   assert.match(whitaker, /Escape/);
+  assert.match(source, /id="madmax-launch"/);
+  assert.match(source, /id="madmax-panel"/);
+  assert.match(source, /madmaxLaunch\?\.addEventListener/);
 });
 
 test('every Managed AI deliverable includes a plain-language description', () => {

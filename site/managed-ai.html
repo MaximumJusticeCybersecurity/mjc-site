@@ -158,11 +158,45 @@ FORM: Executive service-landing extension of the incumbent MJC system.
     </section>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><span>Maximum Justice Cybersecurity</span><span><a href="/">Home</a> · <a href="/ai-decision-assurance">AI Decision Assurance</a> · <a href="/msp">MSP</a> · <a href="mailto:max@maximumjusticecybersecurity.com">Contact MJC</a></span></footer>
+  <button type="button" class="wj-launch" id="madmax-launch" aria-label="Open MadMax, the MJC Trust Concierge" aria-haspopup="dialog" aria-expanded="false">
+    <img src="/mjc-logo.png" alt="">
+  </button>
+  <section class="wj-panel" id="madmax-panel" role="dialog" aria-label="MadMax MJC Trust Concierge">
+    <div class="wj-head">
+      <div><div class="wj-eyebrow">MadMax MJC Trust Concierge</div><div class="wj-title">MadMax</div></div>
+      <button class="wj-close" type="button" aria-label="Close MadMax">×</button>
+    </div>
+    <div id="wj-body">
+      <div class="wj-msg"><b>Welcome to Maximum Justice Cybersecurity.</b><br>I’m MadMax. Ask for help with managed AI, secure AI deployment, cybersecurity, vCISO, or Decision Assurance.</div>
+      <div class="wj-actions">
+        <a class="wj-btn primary" href="https://calendly.com/maxjustice">Schedule a Scope Conversation</a>
+        <a class="wj-btn" href="/ai-decision-assurance">Explore AI Decision Assurance</a>
+      </div>
+    </div>
+  </section>
   <script>
     const toggle=document.getElementById('nav-toggle');
     const nav=document.getElementById('primary-nav');
     toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
     nav?.querySelectorAll('a').forEach((link)=>link.addEventListener('click',()=>{toggle?.setAttribute('aria-expanded','false');nav.classList.remove('open')}));
+    const madmaxLaunch=document.getElementById('madmax-launch');
+    const madmaxPanel=document.getElementById('madmax-panel');
+    const madmaxClose=madmaxPanel?.querySelector('.wj-close');
+    madmaxLaunch?.addEventListener('click',()=>{
+      const open=madmaxPanel.classList.toggle('open');
+      madmaxLaunch.classList.toggle('open',open);
+      madmaxLaunch.setAttribute('aria-expanded',String(open));
+      if(open)madmaxClose?.focus();
+    });
+    madmaxClose?.addEventListener('click',()=>{
+      madmaxPanel.classList.remove('open');
+      madmaxLaunch.classList.remove('open');
+      madmaxLaunch.setAttribute('aria-expanded','false');
+      madmaxLaunch.focus();
+    });
+    document.addEventListener('keydown',(event)=>{
+      if(event.key==='Escape'&&madmaxPanel.classList.contains('open'))madmaxClose?.click();
+    });
   </script>
 </body>
 </html>

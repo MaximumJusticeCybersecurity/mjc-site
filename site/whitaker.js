@@ -295,15 +295,30 @@
   style.textContent = `.wj-launch{position:fixed;right:22px;bottom:22px;z-index:99999;width:76px;height:76px;border:1px solid rgba(72,217,255,.82);background:radial-gradient(circle at 42% 36%,#edfaff 0 12%,#48d9ff 13% 28%,#08779e 29% 58%,#071625 59% 68%,#102337 69% 100%);color:#f7fbff;border-radius:50%;padding:7px;box-shadow:0 16px 38px rgba(7,19,30,.38);cursor:pointer;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;isolation:isolate}.wj-launch:before{content:"";position:absolute;inset:-6px;border:1px solid rgba(72,217,255,.38);border-radius:50%;animation:wj-orbit 7s linear infinite}.wj-launch:after{content:"Ask MadMax";position:absolute;right:84px;top:50%;transform:translateY(-50%);width:max-content;max-width:150px;padding:8px 11px;border:1px solid #29475e;border-radius:999px;background:#071625;color:#f7fbff;font-size:.78rem;font-weight:900;opacity:0;pointer-events:none;transition:opacity .18s ease}.wj-launch:hover:after,.wj-launch:focus-visible:after{opacity:1}.wj-launch img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,.72);position:relative;z-index:1}.wj-launch.open{border-color:#78e0a5}.wj-panel{position:fixed;right:22px;bottom:108px;z-index:99999;width:min(490px,calc(100vw - 28px));max-height:calc(100vh - 132px);overflow:auto;background:#071625;color:#f7fbff;border:1px solid #29475e;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.72);font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;display:none}.wj-panel.open{display:block}.wj-head{display:flex;justify-content:space-between;gap:12px;padding:18px;border-bottom:1px solid rgba(72,217,255,.24)}.wj-eyebrow{color:#48d9ff;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:950}.wj-title{font-weight:950;font-size:1.1rem}.wj-close{background:transparent;color:#b8c7d5;border:0;font-size:1.5rem;cursor:pointer}.wj-progress{height:5px;background:#0f2030}.wj-progress span{display:block;height:100%;background:linear-gradient(90deg,#48d9ff,#78e0a5);transition:width .22s ease}.wj-msg{background:rgba(255,255,255,.052);border:1px solid rgba(184,199,213,.16);border-radius:16px;padding:12px 13px;margin:12px 18px;color:#dce9f5;line-height:1.45}.wj-warn{border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.09)}.wj-actions{display:grid;gap:8px;margin:12px 18px}.wj-btn{border:1px solid #29475e;background:rgba(255,255,255,.055);color:#f7fbff;border-radius:999px;padding:10px 12px;font-weight:850;text-align:center;cursor:pointer;text-decoration:none;display:block}.wj-btn:hover{border-color:#48d9ff}.wj-btn.primary{background:linear-gradient(180deg,rgba(72,217,255,.31),rgba(72,217,255,.12));border-color:#48d9ff}.wj-btn.subtle{color:#b8c7d5}.wj-btn.intent{text-align:left;border-radius:14px}.wj-form{display:grid;gap:9px;margin:12px 18px}.wj-form label{font-size:.83rem;color:#b8c7d5;font-weight:850}.wj-input-wrap{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start}.wj-form input,.wj-form textarea{width:100%;border:1px solid #29475e;background:#0f2030;color:#f7fbff;border-radius:12px;padding:10px;font:inherit;margin-top:4px}.wj-form textarea{min-height:78px;resize:vertical}.wj-mic{margin-top:4px;border:1px solid #29475e;background:#102337;color:#f7fbff;border-radius:12px;padding:9px 10px;cursor:pointer}.wj-listening .wj-mic,.wj-listening .wj-btn{border-color:#78e0a5;box-shadow:0 0 0 3px rgba(120,224,165,.18)}.wj-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wj-card{margin:12px 18px;border:1px solid rgba(72,217,255,.24);border-radius:16px;background:#0b1b2a;overflow:hidden}.wj-card-title{padding:10px 12px;color:#48d9ff;font-weight:950;border-bottom:1px solid rgba(72,217,255,.16)}.wj-card pre{white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;color:#dce9f5;font-size:.82rem;max-height:220px;overflow:auto}.wj-toast{position:fixed;right:22px;bottom:108px;z-index:100000;background:#102337;color:#f7fbff;border:1px solid #48d9ff;border-radius:999px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;font-weight:850}.wj-small{font-size:.82rem;color:#b8c7d5;margin:12px 18px;line-height:1.4}@keyframes wj-orbit{to{transform:rotate(360deg)}}@media(max-width:520px){.wj-launch{right:12px;bottom:12px;width:68px;height:68px}.wj-launch:after{display:none}.wj-panel{right:12px;bottom:92px;width:calc(100vw - 24px);max-height:calc(100vh - 112px)}.wj-row{grid-template-columns:1fr}.wj-toast{right:12px;bottom:92px}}@media(prefers-reduced-motion:reduce){.wj-launch:before{animation:none}.wj-launch:after{transition:none}}`;
   document.head.appendChild(style);
 
-  const launch = document.createElement('button');
-  launch.type = 'button';
-  launch.className = 'wj-launch';
+  const launch = document.getElementById('madmax-launch') || (() => {
+    const created = document.createElement('button');
+    created.type = 'button';
+    created.className = 'wj-launch';
+    created.setAttribute('aria-label', 'Open MadMax, the MJC Trust Concierge');
+    created.setAttribute('aria-haspopup', 'dialog');
+    created.setAttribute('aria-expanded', 'false');
+    created.innerHTML = '<img src="/mjc-logo.png" alt="">';
+    document.body.appendChild(created);
+    return created;
+  })();
+  const panel = document.getElementById('madmax-panel') || (() => {
+    const created = document.createElement('section');
+    created.className = 'wj-panel';
+    created.setAttribute('role', 'dialog');
+    created.setAttribute('aria-label', 'MadMax MJC Trust Concierge');
+    created.innerHTML = `<div class="wj-head"><div><div class="wj-eyebrow">${identityLabel}</div><div class="wj-title">MadMax</div></div><button class="wj-close" type="button" aria-label="Close MadMax">×</button></div><div id="wj-body"></div>`;
+    document.body.appendChild(created);
+    return created;
+  })();
+  if (!launch.classList.contains('wj-launch')) launch.classList.add('wj-launch');
   launch.setAttribute('aria-label', 'Open MadMax, the MJC Trust Concierge');
   launch.setAttribute('aria-haspopup', 'dialog');
   launch.setAttribute('aria-expanded', 'false');
-  launch.innerHTML = '<img src="/mjc-logo.png" alt="">';
-  document.body.appendChild(launch);
-  const panel = document.createElement('section'); panel.className = 'wj-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'MadMax MJC Trust Concierge'); panel.innerHTML = `<div class="wj-head"><div><div class="wj-eyebrow">${identityLabel}</div><div class="wj-title">MadMax</div></div><button class="wj-close" type="button" aria-label="Close MadMax">×</button></div><div id="wj-body"></div>`; document.body.appendChild(panel);
   body = panel.querySelector('#wj-body');
   launch.addEventListener('click', () => {
     S.opened = !S.opened;
