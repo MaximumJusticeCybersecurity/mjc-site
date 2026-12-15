@@ -5,6 +5,9 @@ Maximum Justice Cybersecurity (MJC) is an expert-led cybersecurity, AI governanc
 Primary production site:
 https://app.maximumjusticecybersecurity.com/
 
+Managed AI service page:
+https://app.maximumjusticecybersecurity.com/managed-ai
+
 Primary categories:
 - AI Decision Assurance
 - AI governance and agent governance
