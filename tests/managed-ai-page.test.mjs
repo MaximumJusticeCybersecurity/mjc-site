@@ -30,10 +30,12 @@ test('Managed AI page keeps human authority and CyberShield proof visible', () =
   assert.match(source, /defensible AI Trust Decision Record/);
 });
 
-test('MJC Trust Concierge remains a sticky interactive MJC orb', () => {
+test('MadMax MJC Trust Concierge remains a sticky interactive MJC orb', () => {
   assert.match(whitaker, /position:fixed/);
   assert.match(whitaker, /border-radius:50%/);
   assert.match(whitaker, /\/mjc-logo\.png/);
+  assert.match(whitaker, /MadMax/);
+  assert.match(whitaker, /Ask MadMax/);
   assert.match(whitaker, /aria-haspopup/, 'aria-haspopup is not preserved');
   assert.match(whitaker, /aria-expanded/);
   assert.match(whitaker, /Escape/);
