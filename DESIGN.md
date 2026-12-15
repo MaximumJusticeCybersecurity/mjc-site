@@ -10,6 +10,7 @@ colors:
   cobalt-action: "#1769d2"
   gold-review: "#a96d16"
   signal-gold: "#d4aa4b"
+  carbon-rule: "#70818b"
   blue-wash: "#eaf2fa"
 typography:
   display:
@@ -20,9 +21,51 @@ typography:
     letterSpacing: "-0.04em"
   headline:
     fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
-    fontSize: "clamp(2.7rem, 5vw, 5.5rem)"
+    fontSize: "clamp(2.35rem, 4.4vw, 4.5rem)"
     fontWeight: 900
     lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  compact-headline:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(2rem, 8.3vw, 3.05rem)"
+    fontWeight: 900
+    lineHeight: 1.03
+    letterSpacing: "-0.04em"
+  compact-hero:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(2.6rem, 8.5vw, 4.5rem)"
+    fontWeight: 900
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  mobile-hero:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(2.35rem, 9.5vw, 3.2rem)"
+    fontWeight: 900
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  panel-heading:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(2rem, 3vw, 3.5rem)"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  assurance-heading:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(2rem, 3.8vw, 4.4rem)"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  closing-heading:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(2rem, 3.7vw, 3.5rem)"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  aside-heading:
+    fontFamily: "Arial Narrow, Aptos Display, Arial, sans-serif"
+    fontSize: "clamp(1.7rem, 2.5vw, 2.3rem)"
+    fontWeight: 900
+    lineHeight: 1.02
     letterSpacing: "-0.04em"
   body:
     fontFamily: "Aptos, Segoe UI, Arial, sans-serif"
@@ -95,6 +138,7 @@ The palette uses a full-page field strategy rather than scattered accent decorat
 - **Bright Paper** (`colors.paper-bright`): raised files, navigation fields, and light buttons.
 - **Soft Ink** (`colors.soft-ink`): body copy and secondary explanatory text.
 - **File Rule** (`colors.file-rule`): table, section, and file dividers.
+- **Carbon Rule** (`colors.carbon-rule`): restrained dividers on dark assurance fields.
 - **Inspection Wash** (`colors.blue-wash`): selected content and dossier surfaces where cobalt needs a lower-intensity field.
 
 **The Evidence-Color Rule.** A status color must always carry a text label. Never communicate gap, hold, current, or review state by color alone.
@@ -113,6 +157,13 @@ The display face is compressed, forceful, and editorial. Body copy stays neutral
 
 - **Display** (`typography.display`): first-view thesis and high-level closing statements.
 - **Headline** (`typography.headline`): major section and pathway headings.
+- **Compact Headline** (`typography.compact-headline`): mobile assurance and status-page titles.
+- **Compact Hero** (`typography.compact-hero`): hero heading between tablet and compact breakpoints.
+- **Mobile Hero** (`typography.mobile-hero`): hero heading at narrow phone widths.
+- **Panel Heading** (`typography.panel-heading`): dossier and pathway-panel titles.
+- **Assurance Heading** (`typography.assurance-heading`): the assurance statement.
+- **Closing Heading** (`typography.closing-heading`): final action and conclusion headings.
+- **Aside Heading** (`typography.aside-heading`): compact headings in dark supporting panels.
 - **Body** (`typography.body`): explanatory copy with a maximum practical measure of roughly 72 characters.
 - **Label** (`typography.label`): document labels, column headings, file metadata, status terms, and route indexes.
 

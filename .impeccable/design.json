@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T09:32:32-05:00",
+  "generatedAt": "2026-12-15T08:54:06-05:00",
   "title": "Design System: Maximum Justice Cybersecurity",
   "extensions": {
     "colorMeta": {
@@ -39,6 +39,12 @@
         "displayName": "Signal Gold",
         "canonical": "#d4aa4b",
         "tonalRamp": ["#2f2308", "#5e4511", "#8f6719", "#bd8d2c", "#d4aa4b", "#e0bf70", "#ebd59d", "#faf2dc"]
+      },
+      "carbon-rule": {
+        "role": "neutral",
+        "displayName": "Carbon Rule",
+        "canonical": "#70818b",
+        "tonalRamp": ["#263036", "#3b4b54", "#52636c", "#70818b", "#8d9ba2", "#acb6bb", "#ccd2d5", "#e5e8e9"]
       }
     },
     "typographyMeta": {
@@ -49,6 +55,34 @@
       "headline": {
         "displayName": "Evidence Headline",
         "purpose": "Major sections, pathways, and capability transitions."
+      },
+      "compact-headline": {
+        "displayName": "Compact Headline",
+        "purpose": "Mobile assurance and status-page titles."
+      },
+      "compact-hero": {
+        "displayName": "Compact Hero",
+        "purpose": "Hero title between tablet and compact breakpoints."
+      },
+      "mobile-hero": {
+        "displayName": "Mobile Hero",
+        "purpose": "Hero title at narrow phone widths."
+      },
+      "panel-heading": {
+        "displayName": "Panel Heading",
+        "purpose": "Dossier and pathway-panel titles."
+      },
+      "assurance-heading": {
+        "displayName": "Assurance Heading",
+        "purpose": "The assurance statement."
+      },
+      "closing-heading": {
+        "displayName": "Closing Heading",
+        "purpose": "Final action and conclusion headings."
+      },
+      "aside-heading": {
+        "displayName": "Aside Heading",
+        "purpose": "Compact headings in dark supporting panels."
       },
       "body": {
         "displayName": "Working Copy",

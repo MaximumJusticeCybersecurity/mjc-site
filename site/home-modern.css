@@ -283,8 +283,8 @@ button {
 }
 
 .hero h1 {
-  max-width: 830px;
-  font-size: clamp(3rem, 5.8vw, 6rem);
+  max-width: 760px;
+  font-size: clamp(2.8rem, 5.2vw, 5.25rem);
 }
 
 .hero h1 span {
@@ -293,16 +293,43 @@ button {
 
 .hero-intro {
   max-width: 760px;
-  margin: 30px 0 0;
+  margin: 24px 0 0;
   color: var(--ink-soft);
-  font-size: clamp(1.08rem, 1.35vw, 1.35rem);
+  font-size: clamp(1.02rem, 1.2vw, 1.2rem);
   line-height: 1.55;
+}
+
+.hero-personal {
+  display: flex;
+  max-width: 680px;
+  margin-top: 20px;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-personal img {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-dark);
+  object-fit: cover;
+}
+
+.hero-personal p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.hero-personal strong {
+  color: var(--ink);
 }
 
 .hero-actions,
 .inline-actions {
   display: flex;
-  margin-top: 30px;
+  margin-top: 18px;
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
@@ -310,7 +337,7 @@ button {
 
 .mission-brief {
   max-width: 760px;
-  margin-top: 28px;
+  margin-top: 18px;
   padding: 18px;
   border: 1px solid var(--line);
   background: var(--paper-bright);
@@ -361,7 +388,7 @@ button {
 
 .human-authority-note {
   max-width: 680px;
-  margin: 38px 0 0;
+  margin: 24px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
@@ -709,7 +736,7 @@ button {
 .section-copy h2,
 .leadership-copy h2,
 .section-heading h2 {
-  font-size: clamp(2.7rem, 5vw, 5.5rem);
+  font-size: clamp(2.35rem, 4.4vw, 4.5rem);
 }
 
 .section-lede,
@@ -833,8 +860,9 @@ button {
   align-items: end;
 }
 
-.assurance-section .document-label {
-  grid-column: 1 / -1;
+.assurance-section .section-heading h2 {
+  max-width: 760px;
+  font-size: clamp(2.4rem, 4.2vw, 4.45rem);
 }
 
 .assurance-section .section-lede {
@@ -857,7 +885,7 @@ button {
   position: relative;
   min-height: 230px;
   padding: 24px 20px 34px;
-  border-right: 1px solid rgba(255, 255, 255, 0.7);
+  border-right: 1px solid var(--line-dark);
 }
 
 .assurance-loop li:last-child {
@@ -881,9 +909,10 @@ button {
 
 .assurance-loop span {
   font-family: var(--display);
-  font-size: clamp(1.5rem, 2.3vw, 2.7rem);
+  font-size: clamp(1.35rem, 1.8vw, 2rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 .assurance-loop strong {
@@ -1014,7 +1043,7 @@ button {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 78% 45%;
+  object-position: center;
   filter: saturate(0.82) contrast(1.03);
   border: 1px solid var(--ink);
 }
@@ -1112,43 +1141,64 @@ button {
 
 .agent-gateway {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.72fr);
-  gap: clamp(38px, 8vw, 130px);
-  padding: var(--section-space) var(--page-pad);
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: clamp(30px, 6vw, 90px);
+  margin: clamp(52px, 7vw, 96px) calc(-1 * var(--page-pad)) 0;
+  padding: clamp(38px, 5vw, 70px) var(--page-pad);
   color: var(--paper-bright);
   background: var(--ink);
 }
 
-.agent-gateway h2 {
-  max-width: 850px;
-  font-size: clamp(2.7rem, 5vw, 5.5rem);
+.agent-gateway h3 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
-.agent-copy p {
-  max-width: 630px;
-  margin-top: 0;
+.agent-gateway p {
+  max-width: 58ch;
+  margin: 16px 0 0;
   color: #d9e2e7;
-  font-size: 1.1rem;
+}
+
+.agent-actions {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
 }
 
 .final-action {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) auto;
-  gap: 48px;
-  padding: clamp(60px, 8vw, 110px) var(--page-pad);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.6fr);
+  gap: 28px;
+  margin: 0 calc(-1 * var(--page-pad));
+  padding: clamp(34px, 5vw, 64px) var(--page-pad);
+  align-items: center;
   background: #e6c978;
 }
 
-.final-action h2 {
-  max-width: 980px;
-  font-size: clamp(2.8rem, 5vw, 5.4rem);
+.final-action h3 {
+  max-width: 740px;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .final-actions {
   display: grid;
-  gap: 20px;
-  max-width: 350px;
+  gap: 14px;
+}
+
+body.home-hero-active .wj-launch {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .site-footer {
@@ -1253,7 +1303,7 @@ button {
   }
 
   .assurance-loop li:nth-child(n + 4) {
-    border-top: 1px solid rgba(255, 255, 255, 0.7);
+    border-top: 1px solid var(--line-dark);
   }
 
   .assurance-footer {
@@ -1315,7 +1365,7 @@ button {
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 11vw, 5.2rem);
+    font-size: clamp(2.6rem, 8.5vw, 4.5rem);
   }
 
   .decision-dossier::after {
@@ -1391,7 +1441,21 @@ button {
   }
 
   .hero h1 {
-    font-size: clamp(2.7rem, 13vw, 4rem);
+    font-size: clamp(2.35rem, 9.5vw, 3.2rem);
+  }
+
+  .hero-personal {
+    align-items: flex-start;
+  }
+
+  .hero-personal img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .assurance-section .section-heading h2 {
+    font-size: clamp(2rem, 8.3vw, 3.05rem);
+    line-height: 1.03;
   }
 
   .hero-actions,
@@ -1433,8 +1497,7 @@ button {
   }
 
   .portrait-block img {
-    aspect-ratio: 4 / 3;
-    object-position: 82% center;
+    aspect-ratio: 1 / 1;
   }
 
   .dossier-foot {
@@ -1486,7 +1549,7 @@ button {
   .assurance-loop li:nth-child(3) {
     min-height: 170px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid var(--line-dark);
   }
 
   .assurance-loop li:nth-child(n + 4) {
@@ -1530,6 +1593,124 @@ button {
     align-items: flex-start;
     flex-direction: column;
     text-align: left;
+  }
+}
+
+.capabilities-page .section-heading h1,
+.contact-page h1 {
+  max-width: 1000px;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.35rem, 4.4vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.capabilities-page .section-heading p {
+  max-width: 76ch;
+  margin-top: 24px;
+}
+
+.capabilities-note {
+  max-width: var(--content);
+  margin: 28px auto 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.capability-agent-links {
+  display: flex;
+  max-width: var(--content);
+  margin: 30px auto 0;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.capability-agent-links a {
+  font-weight: 800;
+}
+
+.contact-page {
+  display: grid;
+  width: min(100%, var(--content));
+  margin-inline: auto;
+  padding: var(--section-space) var(--page-pad);
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 120px);
+}
+
+.contact-page > div > p:not(.contact-boundary) {
+  max-width: 68ch;
+  margin: 26px 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.contact-boundary {
+  max-width: 68ch;
+  margin: 24px 0 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--signal);
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.contact-actions {
+  display: flex;
+  margin-top: 34px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.contact-page aside {
+  display: grid;
+  padding: clamp(26px, 4vw, 48px);
+  gap: 20px;
+  color: var(--paper-bright);
+  background: var(--ink);
+}
+
+.contact-page aside h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+  line-height: 1.02;
+}
+
+.contact-page aside a {
+  color: var(--signal);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .contact-page {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-page aside {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 620px) {
+  .capabilities-page .section-heading h1,
+  .contact-page h1 {
+    font-size: clamp(2rem, 8.3vw, 3.05rem);
+  }
+
+  .capability-agent-links,
+  .contact-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact-actions .button {
+    width: 100%;
   }
 }
 
