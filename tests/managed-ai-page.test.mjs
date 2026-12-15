@@ -4,6 +4,7 @@ import test from 'node:test';
 
 const source = readFileSync(new URL('../site/managed-ai.html', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const whitaker = readFileSync(new URL('../site/whitaker.js', import.meta.url), 'utf8');
 
 test('Managed AI page contains the owner-approved proposition and CTA', () => {
   assert.match(source, /Your business needs to manage AI/);
@@ -27,6 +28,15 @@ test('Managed AI page keeps human authority and CyberShield proof visible', () =
   assert.match(source, /Human authority/);
   assert.match(source, /AI-generated recommendation in/);
   assert.match(source, /defensible AI Trust Decision Record/);
+});
+
+test('MJC Trust Concierge remains a sticky interactive MJC orb', () => {
+  assert.match(whitaker, /position:fixed/);
+  assert.match(whitaker, /border-radius:50%/);
+  assert.match(whitaker, /\/mjc-logo\.png/);
+  assert.match(whitaker, /aria-haspopup/, 'aria-haspopup is not preserved');
+  assert.match(whitaker, /aria-expanded/);
+  assert.match(whitaker, /Escape/);
 });
 
 test('every Managed AI deliverable includes a plain-language description', () => {
