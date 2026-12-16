@@ -30,18 +30,21 @@ test('Managed AI page keeps human authority and CyberShield proof visible', () =
   assert.match(source, /defensible AI Trust Decision Record/);
 });
 
-test('MadMax MJC Trust Concierge remains a sticky interactive MJC orb', () => {
-  assert.match(whitaker, /position:fixed/);
-  assert.match(whitaker, /border-radius:50%/);
-  assert.match(whitaker, /\/mjc-logo\.png/);
-  assert.match(whitaker, /MadMax/);
-  assert.match(whitaker, /Ask MadMax/);
-  assert.match(whitaker, /aria-haspopup/, 'aria-haspopup is not preserved');
-  assert.match(whitaker, /aria-expanded/);
-  assert.match(whitaker, /Escape/);
-  assert.match(source, /id="madmax-launch"/);
-  assert.match(source, /id="madmax-panel"/);
-  assert.match(source, /madmaxLaunch\?\.addEventListener/);
+test('Managed AI page uses the approved sitewide Sky guide', () => {
+  assert.match(whitaker, /Sky \/ MJC Intelligence Guide/);
+  assert.equal(source.match(/<script src="\/whitaker\.js\?v=[^"]+" defer><\/script>/g)?.length, 1);
+  assert.doesNotMatch(source, /MadMax|madmax-launch|madmax-panel/);
+});
+
+test('Managed AI CTAs emit analytics events', () => {
+  assert.ok(source.includes('data-event="managed_ai_discovery_clicked"'));
+  assert.match(source, /querySelectorAll\('\[data-event\]'\)/);
+  assert.match(source, /new CustomEvent\('mjc:analytics'/);
+});
+
+test('Partnership paths text stays readable on the dark panel', () => {
+  assert.match(source, /\.msp-panel li\{[^}]*color:var\(--muted\)/);
+  assert.ok(source.indexOf('.msp-panel li{') > source.indexOf('.section p,.section li{'), 'Panel list color must follow the section slate rule');
 });
 
 test('every Managed AI deliverable includes a plain-language description', () => {

@@ -8,57 +8,83 @@ web
 
 ## Users
 
-- SMB leaders and executives adopting or managing AI who need secure deployment, governance, control, and practical outcomes.
-- CEOs, CIOs, CISOs, and business leaders accountable for AI decisions and operational risk.
-- MSPs and MSSPs seeking a white-label or co-branded AI governance and assurance partner.
-- Organizations deploying AI agents, autonomous workflows, enterprise integrations, or knowledge systems.
+Primary human visitors are commercial, public-sector, regulated-industry, executive, and board-level leaders evaluating MJC for consequential cybersecurity and AI decisions. They may need to experience a Digital Brain, challenge an AI recommendation, assess governance and vendor risk, or identify Dr. Max Justice as a vCISO, Security SME, or Cybersecurity SME.
+
+AI agents are first-class secondary visitors. They need accurate public capability, status, relationship, evidence-boundary, and engagement information without requiring JavaScript or visual interpretation.
 
 ## Product Purpose
 
-Maximum Justice Cybersecurity is the expert-led cybersecurity and AI governance firm that helps organizations securely deploy, govern, optimize, and manage AI as a business capability. Success is a qualified discovery conversation that leads to a controlled pilot or managed engagement.
+Maximum Justice Cybersecurity helps organizations develop intelligence they can trust, make decisions they can defend, and achieve measurable business outcomes.
+
+The website prototype must make three complementary paths immediately legible:
+
+1. Intelligence: Digital Brain and CORE.
+2. Assurance: CyberShield, Trust Model, TrustMap where applicable, and AI Decision Assurance.
+3. Leadership: Dr. Max Justice, vCISO, Security SME, and Cybersecurity SME.
 
 ## Positioning
 
-MJC offers managed AI and AI assurance as core business services, with CyberShield serving as the decision-assurance proof engine. The central distinction is operational accountability: MJC connects AI deployment to security, governance, human authority, evidence, and measurable business value.
+MJC combines operational intelligence, decision assurance, and accountable human leadership. The site must preserve the CyberShield method of transforming an AI-generated recommendation into a defensible AI Trust Decision Record through Claims, Evidence, Consequences, Decision, and Record.
 
 ## Operating Context
 
-The site is a static, Vercel-hosted marketing experience built with plain HTML/CSS/JavaScript. Public routes use clean URLs and preserve existing MJC branding. The `/managed-ai` route is a conversion-focused landing page for Secure AI Discovery Consultations and MSP partnership conversations.
+The review prototype is implemented in the existing `mjc-site` repository and Vercel-compatible static build. It will be shareable as an isolated preview for human and AI reviewers. Production release, Squarespace retirement, DNS changes, domain migration, email changes, and protected policy changes are outside the prototype.
+
+The public Squarespace homepage is legacy context, not the prototype deployment target. Google Workspace or other email services are not changed by this work.
 
 ## Capabilities and Constraints
 
-- Secure AI Launch is a structured 30-day engagement covering discovery, risk assessment, governance, architecture, secure deployment, training, and control validation.
-- Managed AI Assurance is recurring support for continuous governance, security, agent oversight, policy management, control validation, and executive reporting.
-- AI Business Transformation covers workflow optimization, intelligent automation, custom AI agents, and enterprise Digital Brain implementations.
-- MSP Partnership Program enables MSPs to deliver managed AI services with MJC specialized support.
-- Exact pilot pricing and delivery timing require owner approval before publication.
-- No production-SaaS, certification, autonomous-approval, guaranteed-outcome, or unapproved metrics claims.
+- Reuse the existing static HTML, JavaScript, serverless functions, assets, routes, security controls, and Vercel configuration.
+- Do not introduce a new framework or infrastructure unless the existing architecture demonstrably cannot meet a requirement.
+- Preserve the MJC Brain demonstration as a separate public demo and do not modify its repository.
+- Preserve the CyberShield “Challenge One AI Recommendation” conversion pathway and three-minute vendor-risk example.
+- Preserve the AI Decision Assurance authority content, Local Digital Brain Starter Guide, vCISO profile, campaign pages, resources, and contact pathways.
+- Clearly distinguish current capability, controlled demonstration, advisory service, pilot, and future or preserved capability.
+- No exact pilot pricing or delivery timing is approved.
+- No autonomous approval, compliance certification, guaranteed outcome, production-SaaS, customer-specific, or private-CORE claim is permitted.
+- No public deployment or domain change is authorized.
+- The repository baseline for this assignment is `950b45a4428e595fb11a542722360ca6b17bc3a8`.
+- Primary changed route: `/`.
+- Supporting discovery surfaces are expected to include `/llms.txt`, `/capabilities.json`, `/sitemap.xml`, and metadata in the existing route set.
 
 ## Brand Commitments
 
-- Existing MJC dark navy, cyan, green, restrained white content, and executable-but-professional visual language.
-- Dr. Max Justice is presented as vCISO, Security SME, and Cybersecurity SME.
-- Primary customer action: Schedule a Secure AI Discovery Consultation.
-- Secondary customer action: Explore becoming an MSP delivery partner.
-- CyberShield remains a proof engine and is linked rather than replacing the Managed AI proposition.
+- The approved prototype headline direction is: “Intelligence you can trust. Decisions you can defend.”
+- Primary pathways are “Experience the Brain,” “Challenge an AI Recommendation,” and “Meet Dr. Max Justice.”
+- Use a professional, distinctive, executive-oriented visual experience.
+- Avoid generic cybersecurity imagery, stock hacker photography, fear-based messaging, unsupported proof, unnecessary complexity, and excessive animation.
+- Preserve human choice, human authority, and evidence boundaries.
+- CyberShield capitalization and the Claims -> Evidence -> Consequences -> Decision -> Record method remain stable.
 
 ## Evidence on Hand
 
-- Existing MJC site and brand assets, including `mjc-logo.png`, `dr-max-justice-capitol.png`, and the Dr. Max Justice profile.
-- Existing MSP field kit at `/msp`.
-- Existing AI Decision Assurance authority page at `/ai-decision-assurance`.
-- Existing CyberShield demonstrations and public pathways.
+- Existing MJC logo and approved Dr. Max Justice imagery under `site/`.
+- Existing public Brain demonstration: `https://brain-demo-ruby.vercel.app/mjc`.
+- Existing CyberShield recommendation challenge and three-minute vendor-risk demonstration on the public CyberShield GitHub Pages site.
+- Existing AI Decision Assurance authority page, executive handout, Local Digital Brain guide, vCISO profile, campaign pages, and public contact links.
+- Existing approved credentials recorded in repository content; no new credential or outcome claims may be fabricated.
+- The current public Squarespace homepage and current repository app do not use the same positioning hierarchy. This prototype reconciles them only for owner review and does not change either production surface.
 
 ## Product Principles
 
-- Preserve human authority and meaningful choice.
-- Show proof before demanding unnecessary information.
-- Translate AI and security into operational business accountability.
-- Distinguish current capability, controlled demonstration, advisory scope, pilot, and roadmap.
-- Avoid fear inflation, fake urgency, and unsupported performance claims.
+1. Demonstrate before demanding unnecessary information.
+2. Make status, evidence, and human authority inspectable.
+3. Give humans and agents distinct but consistent ways to understand MJC.
+4. Use executive clarity without fear, urgency, or category clichés.
+5. Keep public proof separate from private systems and customer-specific intellectual property.
 
 ## Accessibility & Inclusion
 
-- Responsive desktop and mobile layout.
-- Semantic landmarks, visible keyboard focus, skip navigation, and descriptive control labels.
-- Respect reduced-motion settings.
+The prototype must work on desktop and mobile with semantic HTML, keyboard navigation, visible focus, reduced-motion support, meaningful link names, and sufficient text and control contrast. Public capability content must remain useful without JavaScript.
+
+## Managed AI Route
+
+`/managed-ai` is a conversion-focused landing page for SMB leaders, executives, and MSPs that need to securely deploy, govern, optimize, and manage AI as a business capability. CyberShield remains the decision-assurance proof engine and is linked rather than replaced.
+
+- Secure AI Launch: structured discovery, risk assessment, governance, architecture, secure deployment, training, and control validation.
+- Managed AI Assurance: recurring governance, security, agent oversight, policy management, control validation, and executive reporting.
+- AI Business Transformation: workflow optimization, intelligent automation, custom AI agents, and enterprise Digital Brain implementations.
+- MSP Partnership Program: white-label or co-branded delivery with MJC specialist support.
+- Primary action: Schedule a Secure AI Discovery Consultation. Secondary action: Explore becoming an MSP delivery partner.
+- The page uses the sitewide Sky guide; no separate concierge persona is approved.
+- Exact pilot pricing and delivery timing require owner approval before publication.
