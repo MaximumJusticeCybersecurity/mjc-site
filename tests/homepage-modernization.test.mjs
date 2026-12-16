@@ -52,6 +52,9 @@ test('homepage preserves navigation targets used by the Brain demo', () => {
   for (const target of ['cybershield', 'vciso', 'governance', 'max', 'local-digital-brain']) {
     assert.match(homepage, new RegExp(`(?:id="${target}"|id=['"]${target}['"])`), `Missing #${target} target`);
   }
+  assert.match(homepage, /<a id="vciso" class="portrait-block"/);
+  assert.match(homepage, /<div id="governance" class="leadership-copy"/);
+  assert.doesNotMatch(homepage, /<span[^>]+(?:id="vciso"|id="governance")[^>]*>/);
 });
 
 test('machine-readable catalog distinguishes capability status and evidence boundaries', () => {
