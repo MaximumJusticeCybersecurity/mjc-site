@@ -5,6 +5,9 @@ Maximum Justice Cybersecurity (MJC) helps organizations develop intelligence the
 Primary website:
 https://app.maximumjusticecybersecurity.com/
 
+Managed AI service page:
+https://app.maximumjusticecybersecurity.com/managed-ai
+
 Digital Brain objective:
 A model-independent Digital Brain that remembers, learns, adapts, anticipates, and continuously improves, with its intellectual property remaining under MJC control.
 

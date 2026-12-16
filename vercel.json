@@ -60,6 +60,15 @@
       ]
     },
     {
+      "source": "/managed-ai",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
       "source": "/top-chef-2026",
       "headers": [
         {
@@ -154,6 +163,10 @@
     {
       "source": "/msp",
       "destination": "/msp.html"
+    },
+    {
+      "source": "/managed-ai",
+      "destination": "/managed-ai.html"
     },
     {
       "source": "/top-chef-2026",

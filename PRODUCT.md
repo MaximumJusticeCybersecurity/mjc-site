@@ -76,3 +76,15 @@ The public Squarespace homepage is legacy context, not the prototype deployment 
 ## Accessibility & Inclusion
 
 The prototype must work on desktop and mobile with semantic HTML, keyboard navigation, visible focus, reduced-motion support, meaningful link names, and sufficient text and control contrast. Public capability content must remain useful without JavaScript.
+
+## Managed AI Route
+
+`/managed-ai` is a conversion-focused landing page for SMB leaders, executives, and MSPs that need to securely deploy, govern, optimize, and manage AI as a business capability. CyberShield remains the decision-assurance proof engine and is linked rather than replaced.
+
+- Secure AI Launch: structured discovery, risk assessment, governance, architecture, secure deployment, training, and control validation.
+- Managed AI Assurance: recurring governance, security, agent oversight, policy management, control validation, and executive reporting.
+- AI Business Transformation: workflow optimization, intelligent automation, custom AI agents, and enterprise Digital Brain implementations.
+- MSP Partnership Program: white-label or co-branded delivery with MJC specialist support.
+- Primary action: Schedule a Secure AI Discovery Consultation. Secondary action: Explore becoming an MSP delivery partner.
+- The page uses the sitewide Sky guide; no separate concierge persona is approved.
+- Exact pilot pricing and delivery timing require owner approval before publication.
