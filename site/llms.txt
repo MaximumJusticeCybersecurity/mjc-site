@@ -17,7 +17,7 @@ https://app.maximumjusticecybersecurity.com/capabilities.json
 - MJC Brain: a public controlled demonstration that prioritizes who needs attention, explains why, and drafts next steps for human approval.
 - Sky: the public MJC Intelligence Guide and front door to demonstrations and human-approved next steps.
 - Recorded Sky voice: approved recorded Sky clips only. Browser speech synthesis is a fallback device voice and must not be represented as Sky.
-- CORE: an adjacent capability whose detailed public architecture and commercial scope require owner confirmation.
+- CORE: public details are limited; contact MJC to discuss current scope.
 - Local Digital Brain: practical guidance for inspectable, local-first AI knowledge systems.
 
 MJC Brain demo:
@@ -31,7 +31,7 @@ The public Brain demonstration uses fictional company data. A person must approv
 ### Assurance
 - CyberShield: the current AI Decision Assurance product and proof engine.
 - AI Decision Assurance: the operating discipline for testing whether an AI-influenced recommendation is supported, risk-adjusted, authorized, and defensible before action.
-- Trust Model and TrustMap: preserved or future context; neither is the primary current conversion path.
+- Trust Model and TrustMap: preserved or future context; CyberShield remains the current proof engine.
 - Three-minute vendor-risk demonstration: a bounded public example.
 
 CyberShield operating loop:
@@ -55,6 +55,15 @@ https://app.maximumjusticecybersecurity.com/ai-decision-assurance
 Challenge One AI Recommendation:
 https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html
 
+Primary human front door:
+https://app.maximumjusticecybersecurity.com/
+
+Current capabilities and public status:
+https://app.maximumjusticecybersecurity.com/capabilities
+
+Contact MJC:
+https://app.maximumjusticecybersecurity.com/contact
+
 Three-minute vendor-risk example:
 https://maximumjusticecybersecurity.github.io/CyberShield/
 
@@ -76,12 +85,14 @@ https://calendly.com/maxjustice
 ## Public status boundaries
 
 - MJC Brain: controlled public demonstration using fictional data.
-- CORE: public details limited pending owner confirmation.
+- CORE: public details limited; scope can be discussed with MJC.
 - CyberShield: current product and proof engine.
 - AI Decision Assurance: current advisory and authority content.
 - Trust Model and TrustMap: preserved or future context.
 - vCISO and AI governance: current advisory capabilities.
-- Pilot pricing and delivery timing: confirmed only after scope review.
+- Exact pilot pricing and delivery timing: discussed during scope review.
+
+The primary conversion offer is Challenge One AI Recommendation. Sky is the human-friendly guide to other MJC routes.
 
 ## Public resources
 

@@ -1,13 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Maximum Justice Cybersecurity Public Capability Catalog",
-  "version": "2026-12-14",
+  "version": "2026-12-15",
   "baseUrl": "https://app.maximumjusticecybersecurity.com",
   "organization": {
     "name": "Maximum Justice Cybersecurity",
     "alternateName": "MJC",
     "positioning": "MJC helps organizations develop intelligence they can trust, make decisions they can defend, and achieve measurable business outcomes.",
-    "intelligenceObjective": "A model-independent Digital Brain that remembers, learns, adapts, anticipates, and continuously improves while MJC retains control of its intellectual property.",
+    "intelligenceObjective": "MJC's stated direction, not a claim that every feature is currently available: a model-independent Digital Brain that remembers, learns, adapts, anticipates, and continuously improves while MJC retains control of its intellectual property.",
+    "humanFrontDoor": "Sky, the MJC Intelligence Guide",
+    "primaryConversionOffer": "Challenge One AI Recommendation",
     "contact": {
       "email": "max@maximumjusticecybersecurity.com",
       "scopeConversation": "https://calendly.com/maxjustice",
@@ -50,13 +52,21 @@
       "authorityBoundary": "Draft-only communications and proposed actions require human approval; the demonstration does not autonomously send or change business records."
     },
     {
+      "id": "sky",
+      "name": "Sky, MJC Intelligence Guide",
+      "family": "intelligence",
+      "status": "public-information-guide",
+      "summary": "Helps visitors find MJC demonstrations, resources, and human next steps.",
+      "voiceBoundary": "Optional browser speech is a device voice fallback, not the recorded Sky voice."
+    },
+    {
       "id": "core",
       "name": "CORE",
       "family": "intelligence",
-      "status": "public-details-limited-owner-review",
-      "summary": "An adjacent intelligence capability represented publicly without inventing private architecture, customer scope, or commercial commitments.",
+      "status": "public-details-limited",
+      "summary": "Public product details are limited. Contact MJC to discuss current scope.",
       "engagementUrl": "mailto:max@maximumjusticecybersecurity.com?subject=CORE%20capability%20conversation",
-      "evidenceBoundary": "Public implementation and commercial scope require owner confirmation."
+      "evidenceBoundary": "No architecture, customer scope, or commercial commitment is implied."
     },
     {
       "id": "local-digital-brain",
@@ -95,9 +105,9 @@
       "name": "Trust Model",
       "family": "assurance",
       "status": "preserved-or-future-context",
-      "summary": "Preserved trust terminology and related TrustMap context are accounted for without replacing CyberShield as the current proof engine and conversion path.",
+      "summary": "Trust terminology and related TrustMap context are preserved for future or scope-specific discussion.",
       "engagementUrl": "mailto:max@maximumjusticecybersecurity.com?subject=Trust%20Model%20conversation",
-      "evidenceBoundary": "Detailed public product scope and deployment claims require owner approval."
+      "evidenceBoundary": "No current production offering or deployment claim is implied."
     },
     {
       "id": "vendor-risk-demo",
@@ -131,14 +141,19 @@
   ],
   "engagementPaths": [
     {
-      "name": "Experience the Brain",
-      "url": "https://app.maximumjusticecybersecurity.com/brain-demo",
-      "audience": "Leaders and teams evaluating governed business intelligence"
+      "name": "Ask Sky where to start",
+      "url": "https://app.maximumjusticecybersecurity.com/",
+      "audience": "Visitors choosing an MJC demonstration, resource, or human next step"
     },
     {
       "name": "Challenge One AI Recommendation",
       "url": "https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html",
       "audience": "Leaders assessing one consequential AI recommendation"
+    },
+    {
+      "name": "Experience the Brain",
+      "url": "https://app.maximumjusticecybersecurity.com/brain-demo",
+      "audience": "Leaders and teams evaluating governed business intelligence"
     },
     {
       "name": "Meet Dr. Max Justice",
@@ -147,6 +162,8 @@
     }
   ],
   "publicResources": [
+    "https://app.maximumjusticecybersecurity.com/capabilities",
+    "https://app.maximumjusticecybersecurity.com/contact",
     "https://app.maximumjusticecybersecurity.com/ai-decision-assurance",
     "https://app.maximumjusticecybersecurity.com/assets/decision-assurance/ceo-10-questions.html",
     "https://app.maximumjusticecybersecurity.com/msp",

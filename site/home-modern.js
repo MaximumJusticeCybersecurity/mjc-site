@@ -1,4 +1,13 @@
 (() => {
+  const hero = document.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    document.body.classList.add('home-hero-active');
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('home-hero-active', entry.isIntersecting);
+    });
+    heroObserver.observe(hero);
+  }
+
   const menuButton = document.querySelector('.nav-toggle');
   const navigation = document.querySelector('.primary-navigation');
 
