@@ -5,7 +5,7 @@
     challengeUrl: 'https://maximumjusticecybersecurity.github.io/CyberShield/vendor-risk-next.html',
     exampleUrl: 'https://maximumjusticecybersecurity.github.io/CyberShield/',
     source: 'MJC website widget',
-    agent: 'Whitaker'
+    agent: 'Sky'
   };
 
   const state = {
@@ -31,14 +31,14 @@
 
   function css() {
     return `
-      .whitaker-launch{position:fixed;right:22px;bottom:22px;z-index:9999;border:1px solid rgba(72,217,255,.65);background:linear-gradient(180deg,rgba(72,217,255,.95),rgba(72,217,255,.72));color:#03111d;border-radius:999px;padding:13px 17px;font-weight:900;box-shadow:0 18px 45px rgba(0,0,0,.36);cursor:pointer;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif}
-      .whitaker-panel{position:fixed;right:22px;bottom:82px;z-index:10000;width:min(420px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 110px));overflow:auto;background:#071625;color:#f7fbff;border:1px solid #29475e;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.46);font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;display:none}
+      .whitaker-launch{position:fixed;right:22px;bottom:22px;z-index:9999;border:1px solid #0b2030;background:#d4aa4b;color:#0b2030;padding:13px 17px;font-weight:900;box-shadow:6px 6px 0 #0b2030;cursor:pointer;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif}
+      .whitaker-panel{position:fixed;right:22px;bottom:82px;z-index:10000;width:min(420px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 110px));overflow:auto;background:#0b2030;color:#fffdf8;border:1px solid #d4aa4b;box-shadow:10px 10px 0 #1769d2;font-family:Aptos,Inter,Segoe UI,Arial,sans-serif;display:none}
       .whitaker-panel.open{display:block}
-      .whitaker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid rgba(72,217,255,.18)}
-      .whitaker-title{font-weight:900;line-height:1.18}.whitaker-eyebrow{color:#48d9ff;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:900}.whitaker-close{background:transparent;color:#b8c7d5;border:0;font-size:1.45rem;cursor:pointer}
-      .whitaker-body{padding:16px 18px 18px}.whitaker-msg{background:rgba(255,255,255,.045);border:1px solid rgba(184,199,213,.16);border-radius:16px;padding:12px 13px;margin-bottom:12px;color:#dce9f5;line-height:1.45}.whitaker-msg strong{color:#fff}.whitaker-warning{border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.08)}
-      .whitaker-actions{display:grid;gap:8px;margin:12px 0}.whitaker-choice,.whitaker-btn{border:1px solid #29475e;background:rgba(255,255,255,.05);color:#f7fbff;border-radius:999px;padding:10px 12px;font-weight:800;text-align:left;cursor:pointer;text-decoration:none;display:block}.whitaker-choice:hover,.whitaker-btn:hover{border-color:#48d9ff}.whitaker-btn.primary{background:linear-gradient(180deg,rgba(72,217,255,.28),rgba(72,217,255,.11));border-color:#48d9ff;text-align:center}.whitaker-btn.secondary{text-align:center}
-      .whitaker-form{display:grid;gap:9px}.whitaker-form label{font-size:.83rem;color:#b8c7d5;font-weight:800}.whitaker-form input,.whitaker-form textarea,.whitaker-form select{width:100%;border:1px solid #29475e;background:#0f2030;color:#f7fbff;border-radius:12px;padding:10px;font:inherit}.whitaker-form textarea{min-height:74px;resize:vertical}.whitaker-small{font-size:.82rem;color:#b8c7d5;line-height:1.4}.whitaker-hidden{display:none!important}
+      .whitaker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid #526873}
+      .whitaker-title{font-weight:900;line-height:1.18}.whitaker-eyebrow{color:#d4aa4b;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:900}.whitaker-close{background:transparent;color:#d9e2e7;border:0;font-size:1.45rem;cursor:pointer}
+      .whitaker-body{padding:16px 18px 18px}.whitaker-msg{background:#102f42;border:1px solid #526873;padding:12px 13px;margin-bottom:12px;color:#d9e2e7;line-height:1.45}.whitaker-msg strong{color:#fffdf8}.whitaker-warning{border-color:#d4aa4b;background:#253b43}
+      .whitaker-actions{display:grid;gap:8px;margin:12px 0}.whitaker-choice,.whitaker-btn{border:1px solid #70818b;background:#102f42;color:#fffdf8;padding:10px 12px;font-weight:800;text-align:left;cursor:pointer;text-decoration:none;display:block}.whitaker-choice:hover,.whitaker-btn:hover{border-color:#d4aa4b}.whitaker-btn.primary{background:#1769d2;border-color:#1769d2;text-align:center}.whitaker-btn.secondary{text-align:center}
+      .whitaker-form{display:grid;gap:9px}.whitaker-form label{font-size:.83rem;color:#cdd9df;font-weight:800}.whitaker-form input,.whitaker-form textarea,.whitaker-form select{width:100%;border:1px solid #70818b;background:#15384b;color:#fffdf8;padding:10px;font:inherit}.whitaker-form textarea{min-height:74px;resize:vertical}.whitaker-small{font-size:.82rem;color:#bdcbd2;line-height:1.4}.whitaker-hidden{display:none!important}
       @media(max-width:520px){.whitaker-launch{right:12px;bottom:12px}.whitaker-panel{right:12px;bottom:66px;width:calc(100vw - 24px)}}
     `;
   }
@@ -124,7 +124,7 @@
         <label>Decision owner or authority path<input name="ownerPath" placeholder="Security, GRC, procurement, executive sponsor, owner unknown..."></label>
         <button class="whitaker-btn primary" type="submit">Check fit and schedule</button>
       </form>
-      <p class="whitaker-small">Whitaker routes qualified conversations.  Pricing and delivery schedule are confirmed after scope review.</p>
+      <p class="whitaker-small">Sky routes qualified conversations. Pricing and delivery schedule are confirmed after scope review.</p>
     `;
     body.querySelector('#whitaker-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -169,18 +169,18 @@
   const launch = document.createElement('button');
   launch.className = 'whitaker-launch';
   launch.type = 'button';
-  launch.textContent = 'Ask Whitaker';
+  launch.textContent = 'Ask Sky';
   launch.setAttribute('aria-haspopup', 'dialog');
   document.body.appendChild(launch);
 
   const panel = document.createElement('section');
   panel.className = 'whitaker-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Whitaker MJC sales assistant');
+  panel.setAttribute('aria-label', 'Sky MJC intelligence guide');
   panel.innerHTML = `
     <div class="whitaker-head">
-      <div><div class="whitaker-eyebrow">MJC Sales Agent</div><div class="whitaker-title">Whitaker</div></div>
-      <button class="whitaker-close" type="button" aria-label="Close Whitaker">×</button>
+      <div><div class="whitaker-eyebrow">MJC Intelligence Guide</div><div class="whitaker-title">Sky</div></div>
+      <button class="whitaker-close" type="button" aria-label="Close Sky">×</button>
     </div>
     <div class="whitaker-body"></div>
   `;

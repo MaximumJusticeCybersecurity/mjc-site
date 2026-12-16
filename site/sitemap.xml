@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://app.maximumjusticecybersecurity.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://app.maximumjusticecybersecurity.com/local-digital-brain.html</loc><priority>0.9</priority></url>
-  <url><loc>https://app.maximumjusticecybersecurity.com/local-digital-brain-guide.html</loc><priority>0.9</priority></url>
-  <url><loc>https://app.maximumjusticecybersecurity.com/ai-security-ciso-profile.html</loc><priority>0.9</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/capabilities</loc><priority>0.8</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/contact</loc><priority>0.8</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/brain-demo</loc><priority>0.9</priority></url>
   <url><loc>https://app.maximumjusticecybersecurity.com/ai-decision-assurance</loc><priority>0.95</priority></url>
   <url><loc>https://app.maximumjusticecybersecurity.com/assets/decision-assurance/ceo-10-questions.html</loc><priority>0.8</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/ai-security-ciso-profile</loc><priority>0.9</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/local-digital-brain</loc><priority>0.9</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/local-digital-brain-guide</loc><priority>0.9</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/msp</loc><priority>0.9</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/health-ready/</loc><priority>0.8</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/water-ready/</loc><priority>0.8</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/education/ai/trust/</loc><priority>0.8</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/education/ai/trust/strategy/</loc><priority>0.7</priority></url>
+  <url><loc>https://app.maximumjusticecybersecurity.com/capabilities.json</loc><priority>0.9</priority></url>
   <url><loc>https://app.maximumjusticecybersecurity.com/llms.txt</loc><priority>0.8</priority></url>
-  <url><loc>https://app.maximumjusticecybersecurity.com/brain-demo</loc><priority>0.9</priority></url>
 </urlset>
