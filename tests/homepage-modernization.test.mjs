@@ -48,6 +48,12 @@ test('homepage evidence rows and capability cards remain actionable', () => {
   assert.match(homepage, /What are you trying to protect, improve, or decide/);
 });
 
+test('homepage preserves navigation targets used by the Brain demo', () => {
+  for (const target of ['cybershield', 'vciso', 'governance', 'max', 'local-digital-brain']) {
+    assert.match(homepage, new RegExp(`(?:id="${target}"|id=['"]${target}['"])`), `Missing #${target} target`);
+  }
+});
+
 test('machine-readable catalog distinguishes capability status and evidence boundaries', () => {
   assert.equal(catalog.capabilityFamilies.length, 3);
   assert.ok(catalog.capabilities.length >= 9);

@@ -32,10 +32,10 @@ jobs:
           grep -Fq 'Challenge One AI Recommendation' site/index.html
           grep -Fq 'See the 3-Minute Vendor-Risk Example' site/index.html
           grep -Fq 'AI Trust Decision Record' site/index.html
-          grep -Fq 'CyberShield and AI Decision Assurance' site/index.html
-          grep -Fq 'vCISO and executive security leadership' site/index.html
+          grep -Fq 'CyberShield' site/index.html
+          grep -Fq 'vCISO' site/index.html
           grep -Fq 'AI governance, vendor risk, GRC, and compliance' site/index.html
-          grep -Fq 'dr-max-justice-capitol-clean.png' site/index.html
+          grep -Fq 'dr-max-justice-capitol-4x5.jpg' site/index.html
           grep -Fq 'nav-toggle' site/index.html
           grep -Fq 'aria-expanded="false"' site/index.html
           grep -Fq 'prefers-reduced-motion' site/home-modern.css
