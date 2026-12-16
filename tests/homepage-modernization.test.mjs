@@ -106,3 +106,13 @@ test('discovery files expose the homepage, catalog, and preserved public routes'
   assert.ok(existsSync(new URL('../site/llms.txt', import.meta.url)));
   assert.ok(existsSync(new URL('../site/robots.txt', import.meta.url)));
 });
+
+test('homepage source loads the Sky runtime so Ask Sky works in source previews', () => {
+  assert.equal(homepage.match(/<script src="\/whitaker\.js\?v=[^"]+" defer><\/script>/g)?.length, 1);
+
+  const builtUrl = new URL('../dist/index.html', import.meta.url);
+  if (existsSync(builtUrl)) {
+    const built = readFileSync(builtUrl, 'utf8');
+    assert.equal(built.match(/whitaker\.js/g)?.length, 1, 'Built homepage must load the Sky runtime exactly once');
+  }
+});
