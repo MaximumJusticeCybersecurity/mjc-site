@@ -75,3 +75,16 @@ test('build output preserves the Managed AI page', () => {
   assert.match(built, /Secure AI Deployment & Managed AI Assurance/);
   assert.match(built, /whitaker\.js/);
 });
+
+test('Managed AI page explains scoping and pricing without publishing prices', () => {
+  assert.match(source, /id="scope"/);
+  assert.match(source, /Pricing is confirmed after scope review/);
+  assert.match(source, /Third-party software and AI licensing/);
+  assert.doesNotMatch(source, /\$\s?\d/, 'No public price figures until the owner approves them');
+});
+
+test('Managed AI FAQ uses native disclosure and makes no certification claim', () => {
+  const faq = source.slice(source.indexOf('id="faq"'), source.indexOf('</section>', source.indexOf('id="faq"')));
+  assert.equal((faq.match(/<details><summary>/g) || []).length, 6);
+  assert.match(faq, /Is this a compliance certification\?<\/summary><p>No\./);
+});
