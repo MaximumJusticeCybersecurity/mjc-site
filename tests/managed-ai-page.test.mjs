@@ -75,3 +75,19 @@ test('build output preserves the Managed AI page', () => {
   assert.match(built, /Secure AI Deployment & Managed AI Assurance/);
   assert.match(built, /whitaker\.js/);
 });
+
+test('Managed AI page explains scoping and shows owner-approved budget ranges', () => {
+  assert.match(source, /id="scope"/);
+  assert.match(source, /Pricing is confirmed after scope review/);
+  assert.match(source, /Third-party software and AI licensing/);
+  for (const range of ['$2,500–$7,500 one time', '$7,500–$25,000 one time', '$1,500–$5,000 per month']) {
+    assert.ok(source.includes(range), `Missing owner-approved budget range: ${range}`);
+  }
+  assert.match(source, /A planning guide, not a quote/);
+});
+
+test('Managed AI FAQ uses native disclosure and makes no certification claim', () => {
+  const faq = source.slice(source.indexOf('id="faq"'), source.indexOf('</section>', source.indexOf('id="faq"')));
+  assert.equal((faq.match(/<details><summary>/g) || []).length, 6);
+  assert.match(faq, /Is this a compliance certification\?<\/summary><p>No\./);
+});
