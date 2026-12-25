@@ -104,3 +104,8 @@ test('FAQ keyboard focus outline meets 3:1 non-text contrast on the page backgro
   assert.ok(outline && paper, 'FAQ focus outline and page background must be explicit hex colors');
   assert.ok(ratio(outline, paper) >= 3, `FAQ focus contrast ${ratio(outline, paper).toFixed(2)}:1 is below 3:1`);
 });
+
+test('FAQ focus reserves room for the outline and floating guide', () => {
+  const rule = source.match(/\.faq summary\{[^}]*scroll-margin-block:(\d+)px (\d+)px/);
+  assert.ok(rule && Number(rule[1]) >= 6 && Number(rule[2]) >= 112);
+});
