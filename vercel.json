@@ -91,6 +91,15 @@
       ]
     },
     {
+      "source": "/insights/always-allow-is-not-a-security-boundary",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -187,6 +196,10 @@
     {
       "source": "/contact",
       "destination": "/contact.html"
+    },
+    {
+      "source": "/insights/always-allow-is-not-a-security-boundary",
+      "destination": "/insights/always-allow-is-not-a-security-boundary.html"
     },
     {
       "source": "/(.*)",
